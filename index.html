@@ -70,12 +70,14 @@
   .ribbon{position:absolute;top:-12px;right:18px;background:var(--red);color:#fff;font:900 12px "Nunito";padding:5px 12px;border-radius:999px;box-shadow:0 3px 0 #c9304e}
 
   /* crew */
-  .crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:1079px){.crew{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:559px){.crew{grid-template-columns:1fr}}
   .mate{border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden;min-height:170px}
   .mate .av{width:84px;height:84px}
   .mate .av svg{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
   .mate b{display:block;font-family:"Fredoka";font-size:24px;margin:6px 0 2px}
-  .mate .role{font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.95}
+  .mate .role{white-space:nowrap;font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.95}
   .mate p{margin:8px 0 0;font-weight:700;font-size:14px;opacity:.97}
   .mate::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.18)}
   .m-sarah{background:linear-gradient(135deg,var(--pink),#ff8cc6)}
@@ -221,9 +223,9 @@
     <h2>Meet our crew: everyone's a captain 🎉</h2>
     <p class="lead">A whole family, one winter holiday in the sun.</p>
     <div class="crew">
-      <div class="mate m-sarah"><div class="av" data-who="sarah"></div><span class="role">Captain of Exploring</span><b>Sarah</b><p>First to find the coolest shells, the bluest pools and the next big adventure.</p><span class="when">The whole trip ✨</span></div>
-      <div class="mate m-mom"><div class="av" data-who="mom"></div><span class="role">Captain of Relaxing</span><b>Flora</b><p>Taking a real break from work: blue skies, sunshine and no to-do lists.</p><span class="when">The whole trip ☀️</span></div>
-      <div class="mate m-neil"><div class="av" data-who="neil"></div><span class="role">Captain of Planning</span><b>Neil</b><p>Flying with us from San Francisco and keeping our plans on track.</p><span class="when">The whole trip 🌴</span></div>
+      <div class="mate m-sarah"><div class="av" data-who="sarah"></div><span class="role">Captain of Discovery</span><b>Sarah</b><p>First to find the coolest shells, the bluest pools and the next big adventure.</p><span class="when">The whole trip ✨</span></div>
+      <div class="mate m-mom"><div class="av" data-who="mom"></div><span class="role">Captain of Serenity</span><b>Flora</b><p>Taking a real break from work: blue skies, sunshine and no to-do lists.</p><span class="when">The whole trip ☀️</span></div>
+      <div class="mate m-neil"><div class="av" data-who="neil"></div><span class="role">Captain of Itineraries</span><b>Neil</b><p>Flying with us from San Francisco and keeping our plans on track.</p><span class="when">The whole trip 🌴</span></div>
       <div class="mate m-dad"><div class="av" data-who="dad"></div><span class="role">Captain of Adventures</span><b>Ricardo</b><p>Sarah's partner for beach games, big waves and bigger adventures.</p><span class="when">Later part of the trip 🌊</span></div>
     </div>
   </div>
