@@ -23,7 +23,7 @@
     background-attachment:fixed;min-height:100vh}
   h1,h2,h3{font-family:'Baloo 2',cursive;font-weight:700;margin:0;color:var(--ink);line-height:1.2}
   a{color:var(--grape-deep)}
-  .wrap{max-width:960px;margin:0 auto;padding:18px 16px 40px;position:relative;z-index:1}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 20px 48px;position:relative;z-index:1}
 
   /* floating things */
   .bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -41,7 +41,7 @@
 
   /* one page per button */
   nav.tabs{position:sticky;top:0;z-index:50;background:rgba(255,246,251,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  nav.tabs .row{max-width:960px;margin:0 auto;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.tabs .row{max-width:1180px;margin:0 auto;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   nav.tabs .row::-webkit-scrollbar{display:none}
   nav.tabs button{flex:0 0 auto;border:0;background:transparent;font:800 14px 'Nunito';color:var(--ink-soft);padding:8px 13px;border-radius:999px;white-space:nowrap;cursor:pointer}
   nav.tabs button.on{background:linear-gradient(135deg,var(--pink),var(--grape));color:#fff}
@@ -120,11 +120,18 @@
   /* badges */
   .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
   .bdg{background:#fff;border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;border:2px dashed var(--grape-soft);user-select:none}
-  .bdg .em{font-size:30px;filter:grayscale(1);opacity:.45}
+  .bdg{position:relative;transition:transform .15s}
+  .bdg:hover{transform:translateY(-2px)}
+  .bdg:nth-child(4n+1){background:var(--pink-cloud);border-color:var(--pink-soft)}
+  .bdg:nth-child(4n+2){background:#fffbe6;border-color:#ffe08a}
+  .bdg:nth-child(4n+3){background:#f7f1ff;border-color:var(--grape-soft)}
+  .bdg:nth-child(4n){background:#f1f6ff;border-color:#a9c8ff}
+  .bdg .em{font-size:30px;opacity:.9}
   .bdg b{display:block;font-family:'Baloo 2';font-size:15px}
   .bdg small{display:block;color:var(--ink-soft);font-weight:700;font-size:12px}
   .bdg.won{border:2px solid var(--grape);background:linear-gradient(180deg,#fff,var(--pink-cloud))}
-  .bdg.won .em{filter:none;opacity:1}
+  .bdg.won .em{opacity:1}
+  .bdg.won::after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--grape));color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
 
   /* checklists */
   .check{list-style:none;margin:0;padding:0}
@@ -156,6 +163,89 @@
   .credits{font-size:11.5px;color:var(--ink-soft);margin-top:18px;text-align:center}
   .credits a{color:var(--ink-soft)}
   @media (prefers-reduced-motion:reduce){.bg-deco span,.gradient-text{animation:none}}
+  /* cover photo + at a glance (landing) */
+  .cover{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px;border:3px solid #fff}
+  .cover img{display:block;width:100%;height:270px;object-fit:cover;object-position:center 58%}
+  .cover .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;color:#fff;background:linear-gradient(transparent,rgba(60,20,70,.55))}
+  .cover .cap b{display:block;font-family:'Baloo 2';font-size:24px;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+  .cover .cap span{font-weight:800;font-size:13.5px;opacity:.95}
+  .glance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .glance button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);border:2px solid #fff;transition:transform .15s,border-color .15s}
+  .glance button:hover{transform:translateY(-2px);border-color:var(--pink-soft)}
+  .glance .em{font-size:28px;flex:0 0 auto}
+  .glance b{display:block;font-family:'Baloo 2';font-size:16px;line-height:1.1}
+  .glance small{display:block;color:var(--ink-soft);font-weight:800;font-size:13px}
+
+  /* page heading row */
+  .phead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  .phead h2{font-size:28px}
+  .phead p{margin:0;color:var(--ink-soft);font-weight:800;font-size:14px}
+
+  /* day cards */
+  .card.day{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .day .dimg{height:130px;width:100%;object-fit:cover;display:block}
+  .day .dart{height:130px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:44px}
+  .day .dart.night{background:linear-gradient(135deg,#3b2a73,#7b3fc4 55%,#ff7db5)}
+  .day .dart.home{background:linear-gradient(135deg,#ffb703,#ff7db5 55%,#9b5de5)}
+  .day .dbody{padding:12px 16px 16px;display:flex;flex-direction:column;flex:1}
+  .day .dlabel{font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink-deep)}
+  .day h3{font-size:20px;margin:0 0 4px}
+  .day .dinner,.day .joiner{margin-top:auto}
+  .day .timeline{margin-bottom:10px}
+  .day .joiner+.dinner{margin-top:8px}
+
+  /* packing headers in each person's color */
+  .pk-h{display:none;align-items:center;gap:10px;margin:-2px 0 8px}
+  .pk-h b{font-family:'Baloo 2';font-size:20px}
+  .pk-h .av{width:40px;height:40px}
+  .pk-h .av svg{display:block;width:100%;height:100%;border-radius:50%}
+  #pk-sarah{border-top:6px solid var(--pink)} #pk-flora{border-top:6px solid var(--gold)} #pk-neil{border-top:6px solid var(--grape)} #pk-ricardo{border-top:6px solid var(--blue)}
+
+  .week{display:none}
+  .week .n{background:#fff;border-radius:14px;padding:10px 12px;text-align:center;border:2px solid #ffe58a;box-shadow:var(--shadow)}
+  .week .n.open{border-color:var(--grape-soft)}
+  .week span{display:block;font-weight:900;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+  .week b{font-family:'Baloo 2';font-size:18px}
+  .wide-only{display:none}
+  .sec-h{font-size:20px;margin:4px 0 10px}
+
+  /* laptop and tablet landscape: show the whole page at once, no slicing */
+  @media (min-width:900px){
+    nav.tabs .row{justify-content:center}
+    .wide-only{display:block}
+    .split>.chips{display:none}
+    .split .sub{display:block}
+    .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+    .fgrid>.sub>.card{height:100%;margin:0}
+    #fl-tips{grid-column:1/-1}
+    #fl-tips .facts{columns:2;column-gap:36px} #fl-tips .facts li{break-inside:avoid}
+    .hgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+    .hgrid .hside .card{margin-bottom:16px}
+    .tdgrid{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+    .tdgrid #td-hotel .pgrid{grid-template-columns:repeat(3,1fr)}
+    .tdgrid #td-out .pgrid{grid-template-columns:1fr}
+    .tdgrid #td-out .pc{display:grid;grid-template-columns:150px 1fr}
+    .tdgrid #td-out .pc img{height:100%;min-height:150px}
+    .days{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .days .card{margin:0;height:100%}
+    .days .day h3{font-size:19px}
+    #dining .pgrid{grid-template-columns:repeat(4,1fr)}
+    #dining .pc img,#dining .pc .em{height:210px}
+    .badges{grid-template-columns:repeat(6,1fr);gap:14px}
+    .bdg{padding:22px 10px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}.bdg .em{font-size:44px}.bdg b{font-size:17px}.bdg small{font-size:13px}
+    .week{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+    .pkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+    .pkgrid .card{margin:0}
+    .pkgrid .check{grid-template-columns:1fr}
+    .pk-h{display:flex}
+    .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    .dgrid #dc-codes{grid-column:1/-1}
+    .dgrid .card{margin:0}
+    .tiles{grid-template-columns:repeat(3,1fr);gap:14px}
+    .tile{padding:20px;font-size:15px;min-height:170px}.tile .em{font-size:30px}.tile b{font-size:18px}
+    .hero{padding:18px 16px 14px}
+  }
+  @media (max-width:899px){.glance{grid-template-columns:1fr 1fr}}
   /* phone: less scrolling */
   .check{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
   .check li.grp{grid-column:1/-1}
@@ -164,7 +254,13 @@
     .wide img{height:150px}.check li{padding:6px 2px;font-size:14px}.card{padding:14px}
     .badges{grid-template-columns:repeat(3,1fr);gap:8px}.bdg{padding:10px 4px}.bdg .em{font-size:26px}.bdg b{font-size:13.5px}.bdg small{font-size:11px}
     .hero h1{font-size:21px}.hero p{font-size:12px}
+    .cover img{height:140px}.cover .cap{padding:24px 12px 10px}.cover .cap b{font-size:18px}.cover .cap span{font-size:12px}
+    .glance{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.glance button{padding:9px 10px;gap:8px}.glance .em{font-size:22px}.glance b{font-size:14.5px}.glance small{font-size:12px}
+    .crew{gap:8px}.mate{padding:11px}.mate .av{width:52px;height:52px}.mate p{font-size:12.5px}
+    .day .dimg,.day .dart{height:190px}
+    .phead h2{font-size:24px}
   }
+
   @media print{nav,.bg-deco{display:none} .page,.sub{display:block!important} body{background:#fff}}
 </style>
 </head>
@@ -202,19 +298,28 @@
 
 <!-- CREW -->
 <section class="page on" id="crew">
+  <div class="cover"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/2023_-_Playa_Bavaro_Punta_Cana_-_08.jpg/1920px-2023_-_Playa_Bavaro_Punta_Cana_-_08.jpg" alt="Waves on Bávaro beach, Punta Cana"><div class="cap"><b>Punta Cana, here we come</b><span>Hard Rock Hotel &amp; Casino · Bávaro beach</span></div></div>
   <div class="crew">
     <div class="mate m-sarah"><div class="av" data-who="sarah"></div><span class="role">Captain of Discovery</span><b>Sarah</b><p>First to find the coolest shells, the bluest pools and the next big adventure.</p></div>
     <div class="mate m-mom"><div class="av" data-who="mom"></div><span class="role">Captain of Serenity</span><b>Flora</b><p>A real break from work: sunshine and no to-do lists.</p></div>
     <div class="mate m-neil"><div class="av" data-who="neil"></div><span class="role">Captain of Itineraries</span><b>Neil</b><p>Keeps our plans on track.</p></div>
     <div class="mate m-dad"><div class="av" data-who="dad"></div><span class="role">Captain of Adventures</span><b>Ricardo</b><p>Leads the way to big waves and hidden beaches. Joins for the later part.</p></div>
   </div>
+  <div class="glance">
+    <button data-go="flights"><span class="em">🛫</span><span><b>Fly out</b><small>Fri 12:31 am · SFO</small></span></button>
+    <button data-go="flights"><span class="em">🏝️</span><span><b>Land</b><small>Fri 3:19 pm · Punta Cana</small></span></button>
+    <button data-go="dining"><span class="em">🍽️</span><span><b>Dinners</b><small>4 booked · 2 open nights</small></span></button>
+    <button data-go="flights"><span class="em">🏡</span><span><b>Home</b><small>Thu 11:27 pm · SFO</small></span></button>
+  </div>
 </section>
 
 <!-- FLIGHTS -->
-<section class="page" id="flights">
-  <h2>Flights</h2>
+<section class="page split" id="flights">
+  <div class="phead"><h2>Flights</h2><p>American Airlines · all times local</p></div>
   <div class="chips" data-group="fl"><button data-s="fl-go" class="on">Going · Fri, Dec 18</button><button data-s="fl-back">Home · Thu, Dec 24</button><button data-s="fl-tips">Tips</button></div>
+  <div class="fgrid">
   <div class="sub on" id="fl-go"><div class="card">
+    <h3 class="wide-only sec-h">🛫 Going · Fri, Dec 18</h3>
     <div class="muted"><b>Sarah, Flora and Neil</b> · American Airlines · 1 stop · 10h 48m</div>
     <div class="flight">
       <div><div class="ap">SFO<small>San Francisco</small></div><div class="ft">12:31 am</div><div class="tz">Fri, Dec 18 · Pacific</div></div>
@@ -231,6 +336,7 @@
     </div>
   </div></div>
   <div class="sub" id="fl-back"><div class="card">
+    <h3 class="wide-only sec-h">🏡 Home · Thu, Dec 24</h3>
     <div class="muted"><b>Sarah, Flora and Neil</b> · American Airlines · 1 stop · 11h 30m</div>
     <div class="flight">
       <div><div class="ap">PUJ<small>Punta Cana</small></div><div class="ft">3:57 pm</div><div class="tz">Thu, Dec 24 · Punta Cana</div></div>
@@ -247,7 +353,7 @@
     </div>
     <div class="note">Ricardo flies on his own flights. Add them here once booked.</div>
   </div></div>
-  <div class="sub" id="fl-tips"><div class="card"><ul class="facts">
+  <div class="sub" id="fl-tips"><div class="card"><h3 class="wide-only sec-h">💡 Tips</h3><ul class="facts">
     <li>Times are local. Punta Cana is 4 hours ahead of California, Miami 3, Dallas 2.</li>
     <li>Online check-in opens 24 hours before: <b>12:31 am Thu, Dec 17</b> (Pacific) and <b>3:57 pm Wed, Dec 23</b> (Punta Cana).</li>
     <li>Be at the airport 3 hours early: SFO by <b>9:30 pm Thu, Dec 17</b>; Punta Cana by <b>1:00 pm Thu, Dec 24</b>.</li>
@@ -255,12 +361,14 @@
     <li>Checked on American Airlines on Dec 14: all on time.</li>
     
   </ul></div></div>
+  </div>
 </section>
 
 <!-- HOTEL -->
-<section class="page" id="hotel">
-  <h2>Hard Rock Hotel &amp; Casino Punta Cana</h2>
+<section class="page split" id="hotel">
+  <div class="phead"><h2>Hard Rock Hotel &amp; Casino Punta Cana</h2><p>All-inclusive · Bávaro</p></div>
   <div class="chips" data-group="ho"><button data-s="ho-look" class="on">Photos</button><button data-s="ho-inc">What's included</button><button data-s="ho-rules">Good to know</button></div>
+  <div class="hgrid">
   <div class="sub on" id="ho-look"><div class="pgrid">
     <div class="pc wide"><img src="https://hotel.hardrock.com/punta-cana/files/6136/15906061_ImageLargeWidth.jpg" alt="The resort and its beach from the air"><div class="body"><b>The resort and its beach</b></div></div>
     <div class="pc"><img src="https://hotel.hardrock.com/punta-cana/files/6136/23757728_ImageLargeWidth.jpg" alt="Rockaway Bay water park slides"><div class="body"><b>Rockaway Bay water park</b></div></div>
@@ -270,6 +378,7 @@
     <div class="pc"><img src="https://hotel.hardrock.com/punta-cana/files/6136/15475655_ImageMediumWidth.jpeg" alt="Spa pool"><div class="body"><b>The spa pool</b></div></div>
     <div class="pc"><img src="https://hotel.hardrock.com/punta-cana/files/6136/21352403_ImageLargeWidth.jpg" alt="Kids slides at the water park"><div class="body"><b>Kids' water slides</b></div></div>
   </div></div>
+  <div class="hside">
   <div class="sub" id="ho-inc"><div class="card">
     <h3>All-inclusive</h3>
     <ul class="facts">
@@ -283,7 +392,7 @@
     </ul>
     <p class="muted" style="margin:10px 0 0">Not included: Youyu and Montserrat Manor restaurants, spa treatments, excursions.</p>
   </div></div>
-  <div class="sub" id="ho-rules"><div class="card"><ul class="facts">
+  <div class="sub" id="ho-rules"><div class="card"><h3>Good to know</h3><ul class="facts">
     <li><b>Dinner dress code (resort casual):</b> men need long pants or dress shorts and a collared or polo shirt; no flip-flops, sleeveless tops or swimsuits.</li>
     <li><b>Dinner reservations:</b> Reservations Desk by the Groups Lobby, 9 am–5 pm.</li>
     <li><b>Water park:</b> kids must be with an adult at all times.</li>
@@ -291,14 +400,16 @@
     <li><b>Address:</b> Boulevard Turístico del Este Km 28 No. 74, Bávaro, Punta Cana.</li>
     <li>Hours can change. Check the schedule when we arrive.</li>
   </ul></div></div>
+  </div>
+  </div>
 </section>
 
 <!-- THINGS TO DO -->
-<section class="page" id="todo">
-  <h2>Things to do</h2>
+<section class="page split" id="todo">
+  <div class="phead"><h2>Things to do</h2><p>Sarah, tap ⭐ on the ones you'd love</p></div>
   <div class="chips" data-group="td"><button data-s="td-hotel" class="on">At the hotel</button><button data-s="td-out">Trips out</button></div>
-  <p class="muted" style="margin:-4px 0 12px">Sarah, tap ⭐ on the ones you'd love.</p>
-  <div class="sub on" id="td-hotel"><div class="pgrid">
+  <div class="tdgrid">
+  <div class="sub on" id="td-hotel"><h3 class="wide-only sec-h">🏨 At the hotel</h3><div class="pgrid">
     <div class="pc pick" data-id="p10"><span class="star">⭐</span><img src="https://hotel.hardrock.com/punta-cana/files/6136/21352194_ImageLargeWidth.jpg" alt="Water slide"><div class="body"><b>Rockaway Bay water park</b><p>26 slides, a big pool and a snack bar.</p><span class="inc">Included</span></div></div>
     <div class="pc pick" data-id="p5"><span class="star">⭐</span><img src="https://hotel.hardrock.com/punta-cana/files/6136/23918288_ImageMediumWidth.jpg" alt="Kids in the ball pit"><div class="body"><b>Roxity Kids Club</b><p>Karaoke, talent show, arts and crafts, kids yoga, movie and pajama nights, trampoline zone.</p><span class="inc">Included · ages 4–12</span></div></div>
     <div class="pc pick" data-id="p3"><span class="star">⭐</span><img src="https://hotel.hardrock.com/punta-cana/files/6136/21352385_ImageLargeWidth.jpg" alt="Kids at the splash area"><div class="body"><b>Pool hopping</b><p>13 pools and 3 kids' pools with slides. Find the best one.</p><span class="inc">Included</span></div></div>
@@ -306,70 +417,81 @@
     <div class="pc pick" data-id="p9"><span class="star">⭐</span><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Punta_Cana_beach.jpg/960px-Punta_Cana_beach.jpg" alt="Palm tree on the beach"><div class="body"><b>Beach games</b><p>Volleyball, relay races, frisbee: all four of us.</p><span class="inc">Free</span></div></div>
     <div class="pc pick" data-id="p7"><span class="star">⭐</span><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Punta_Cana_sunset_7.jpg/960px-Punta_Cana_sunset_7.jpg" alt="Sunset"><div class="body"><b>Sunset photo walk</b><p>Photos for the trip album.</p><span class="inc">Free</span></div></div>
   </div></div>
-  <div class="sub" id="td-out"><div class="pgrid">
+  <div class="sub" id="td-out"><h3 class="wide-only sec-h">🚤 Trips out</h3><div class="pgrid">
     <div class="pc pick" data-id="p6"><span class="star">⭐</span><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Dominican_Republic_Hoyo_Azul.jpg/960px-Dominican_Republic_Hoyo_Azul.jpg" alt="Hoyo Azul blue lagoon"><div class="body"><b>Hoyo Azul blue lagoon</b><p>A turquoise swimming hole in Scape Park, Cap Cana, about 15–25 minutes away. Around 170 steps to reach it. Tours set the minimum age at 4 to 6.</p><span class="inc pay">Paid trip · check price</span></div></div>
     <div class="pc pick" data-id="p2"><span class="star">⭐</span><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Saona_Island_December_2020.jpg/960px-Saona_Island_December_2020.jpg" alt="Saona Island beach"><div class="body"><b>Saona Island boat trip</b><p>A catamaran day out to a palm-lined island beach.</p><span class="inc pay">Paid trip · check price</span></div></div>
     <div class="pc pick" data-id="p1"><span class="star">⭐</span><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Fish_Frenzy_%285365820502%29.jpg/960px-Fish_Frenzy_%285365820502%29.jpg" alt="Tropical fish"><div class="body"><b>Snorkeling</b><p>Colorful fish in clear water.</p><span class="inc pay">Paid trip · check price</span></div></div>
   </div></div>
+  </div>
   <div class="note" id="picknote">No stars yet.</div>
 </section>
 
 <!-- DAY BY DAY -->
-<section class="page" id="plan">
-  <h2>Day by day</h2>
+<section class="page split" id="plan">
+  <div class="phead"><h2>Day by day</h2><p>Easy days, nothing rushed</p></div>
   <div class="chips" data-group="dy">
     <button data-s="d17" class="on">Thu 17</button><button data-s="d18">Fri 18</button><button data-s="d19">Sat 19</button><button data-s="d20">Sun 20</button>
     <button data-s="d21">Mon 21</button><button data-s="d22">Tue 22</button><button data-s="d23">Wed 23</button><button data-s="d24">Thu 24</button>
   </div>
-  <div class="sub on" id="d17"><div class="card"><h3>🌙 Thursday, Dec 17 · night flight</h3><ul class="timeline">
+  <div class="days">
+  <div class="sub on" id="d17"><div class="card day"><div class="dart night">🌙 ✈️</div><div class="dbody"><span class="dlabel">Thu · Dec 17</span><h3>Night flight</h3><ul class="timeline">
     <li class="go"><span class="t">By 9:30 pm</span>Sarah, Flora and Neil at SFO</li>
-    <li>Comfy clothes and a hoodie for the plane</li></ul></div></div>
-  <div class="sub" id="d18"><div class="card"><h3>🏝️ Friday, Dec 18 · arrive</h3><ul class="timeline">
-    <li class="go"><span class="t">12:31 am</span>Take off for Dallas. Sleep on the plane 😴</li>
+    <li>Comfy clothes and a hoodie for the plane</li>
+    <li>Sleep on the plane 😴</li></ul></div></div></div>
+  <div class="sub" id="d18"><div class="card day"><img class="dimg" src="https://hotel.hardrock.com/punta-cana/files/6136/15906061_ImageLargeWidth.jpg" alt="The resort from the air"><div class="dbody"><span class="dlabel">Fri · Dec 18</span><h3>Arrive</h3><ul class="timeline">
+    <li class="go"><span class="t">12:31 am</span>Take off for Dallas</li>
     <li class="go"><span class="t">6:08 am</span>Land in Dallas. Breakfast</li>
     <li class="go"><span class="t">8:45 am</span>Fly to Punta Cana</li>
     <li class="go"><span class="t">3:19 pm</span>Land in Punta Cana</li>
     <li>Check in and see the beach 🌊</li></ul>
-    <div class="dinner open">🎲 <div><b>Dinner: open night</b> · keep it easy</div></div></div></div>
-  <div class="sub" id="d19"><div class="card"><h3>☀️ Saturday, Dec 19 · beach and pools</h3><ul class="timeline">
+    <div class="dinner open">🎲 <div><b>Open night</b> · keep it easy</div></div></div></div></div>
+  <div class="sub" id="d19"><div class="card day"><img class="dimg" src="https://hotel.hardrock.com/punta-cana/files/6136/21352385_ImageLargeWidth.jpg" alt="Kids' splash pool"><div class="dbody"><span class="dlabel">Sat · Dec 19</span><h3>Beach and pools</h3><ul class="timeline">
     <li>Slow breakfast</li><li>Swim, sandcastles, find the best pool</li><li>Pick up the kids club schedule</li></ul>
-    <div class="dinner">🍣 <div><b>Zen · 6:30 PM</b> · reserved</div></div></div></div>
-  <div class="sub" id="d20"><div class="card"><h3>🚤 Sunday, Dec 20 · adventure</h3><ul class="timeline">
-    <li>Sarah's first ⭐ pick (water park? a trip out?)</li><li>Sunscreen, hats and towels</li></ul>
-    <div class="dinner">🌴 <div><b>Isla · 6:30 PM</b> · reserved</div></div></div></div>
-  <div class="sub" id="d21"><div class="card"><h3>🎨 Monday, Dec 21 · resort day</h3><ul class="timeline">
+    <div class="dinner">🍣 <div><b>Zen · 6:30 PM</b> · reserved</div></div></div></div></div>
+  <div class="sub" id="d20"><div class="card day"><img class="dimg" src="https://hotel.hardrock.com/punta-cana/files/6136/23757728_ImageLargeWidth.jpg" alt="Rockaway Bay water park"><div class="dbody"><span class="dlabel">Sun · Dec 20</span><h3>Adventure</h3><ul class="timeline">
+    <li>Sarah's first ⭐ pick: the water park or a trip out</li><li>Sunscreen, hats and towels</li></ul>
+    <div class="dinner">🌴 <div><b>Isla · 6:30 PM</b> · reserved</div></div></div></div></div>
+  <div class="sub" id="d21"><div class="card day"><img class="dimg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Punta_Cana_sunset_7.jpg/960px-Punta_Cana_sunset_7.jpg" alt="Sunset over the sea"><div class="dbody"><span class="dlabel">Mon · Dec 21</span><h3>Resort day</h3><ul class="timeline">
     <li>Something new: an activity, a show, a new pool</li><li>Sunset photos 📸</li></ul>
-    <div class="joiner">🌊 Ricardo joins for the later part of the trip. Exact day to come.</div>
-    <div class="dinner open">🎲 <div><b>Dinner: open night</b> · book on arrival</div></div></div></div>
-  <div class="sub" id="d22"><div class="card"><h3>🌿 Tuesday, Dec 22 · explore</h3><ul class="timeline">
+    <div class="joiner">🌊 Ricardo joins for the later part of the trip</div>
+    <div class="dinner open">🎲 <div><b>Open night</b> · book on arrival</div></div></div></div></div>
+  <div class="sub" id="d22"><div class="card day"><img class="dimg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Dominican_Republic_Hoyo_Azul.jpg/960px-Dominican_Republic_Hoyo_Azul.jpg" alt="Hoyo Azul blue lagoon"><div class="dbody"><span class="dlabel">Tue · Dec 22</span><h3>Explore</h3><ul class="timeline">
     <li>Sarah's second ⭐ pick, or a lazy beach day</li><li>Trip journal and anime drawings</li></ul>
-    <div class="dinner">🥩 <div><b>Toro Steakhouse · 6:30 PM</b> · reserved</div></div></div></div>
-  <div class="sub" id="d23"><div class="card"><h3>🐚 Wednesday, Dec 23 · last beach day</h3><ul class="timeline">
+    <div class="dinner">🥩 <div><b>Toro · 6:30 PM</b> · reserved</div></div></div></div></div>
+  <div class="sub" id="d23"><div class="card day"><img class="dimg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/2023_-_Playa_Bavaro_Punta_Cana_-_01.jpg/960px-2023_-_Playa_Bavaro_Punta_Cana_-_01.jpg" alt="Palm trees on the beach"><div class="dbody"><span class="dlabel">Wed · Dec 23</span><h3>Last beach day</h3><ul class="timeline">
     <li>Favorite pool, favorite snack</li><li class="go"><span class="t">3:57 pm</span>Check-in opens for the flight home</li><li>Evening: pack</li></ul>
-    <div class="dinner">🍣 <div><b>Zen · 6:30 PM</b> · reserved</div></div></div></div>
-  <div class="sub" id="d24"><div class="card"><h3>🏡 Thursday, Dec 24 · home</h3><ul class="timeline">
+    <div class="dinner">🍣 <div><b>Zen · 6:30 PM</b> · reserved</div></div></div></div></div>
+  <div class="sub" id="d24"><div class="card day"><div class="dart home">🏡 ✈️</div><div class="dbody"><span class="dlabel">Thu · Dec 24</span><h3>Home</h3><ul class="timeline">
     <li>Breakfast and one last look at the ocean</li>
     <li class="go"><span class="t">By 1:00 pm</span>At Punta Cana airport</li>
     <li class="go"><span class="t">3:57 pm</span>Fly to Miami, land 5:45 pm. Passport control and customs</li>
-    <li class="go"><span class="t">7:53 pm</span>Fly to San Francisco, land 11:27 pm 🌙</li></ul></div></div>
+    <li class="go"><span class="t">7:53 pm</span>Fly to San Francisco, land 11:27 pm 🌙</li></ul></div></div></div>
+  </div>
 </section>
 
 <!-- DINNERS -->
 <section class="page" id="dining">
-  <h2>Dinners</h2>
+  <div class="phead"><h2>Dinners</h2><p>All at the hotel</p></div>
   <div class="pgrid">
     <div class="pc"><img src="https://hotel.hardrock.com/punta-cana/files/6136/13883380_ImageLargeWidth.jpg" alt="Zen teppanyaki"><div class="body"><b>Zen · Sat 19 and Wed 23</b><p>Teppanyaki with a chef show, plus sushi.</p><span class="inc">6:30 PM · reserved</span></div></div>
     <div class="pc"><img src="https://hotel.hardrock.com/punta-cana/files/6136/23827109_ImageLargeWidth.jpg" alt="Isla"><div class="body"><b>Isla · Sun 20</b><p>Gastro market with eight food stations.</p><span class="inc">6:30 PM · reserved</span></div></div>
     <div class="pc"><img src="https://hotel.hardrock.com/punta-cana/files/6136/20933351_ImageLargeWidth.jpg" alt="Toro"><div class="body"><b>Toro Steakhouse · Tue 22</b><p>Steaks grilled to order.</p><span class="inc">6:30 PM · reserved</span></div></div>
-    <div class="pc"><div class="em">🎲</div><div class="body"><b>Open nights · Fri 18 and Mon 21</b><p>Easy idea: Los Gallos (Mexican), 5:30–10 pm, no reservation needed.</p><span class="inc pay">Flexible</span></div></div>
+    <div class="pc"><img src="https://hotel.hardrock.com/punta-cana/files/6136/22107401_ImageLargeWidth.jpg" alt="Los Gallos"><div class="body"><b>Open nights · Fri 18 and Mon 21</b><p>Easy idea: Los Gallos (Mexican), 5:30–10 pm, no reservation needed.</p><span class="inc pay">Flexible</span></div></div>
+  </div>
+  <div class="week">
+    <div class="n open"><span>Fri 18</span><b>🎲 Open</b></div>
+    <div class="n"><span>Sat 19</span><b>🍣 Zen</b></div>
+    <div class="n"><span>Sun 20</span><b>🌴 Isla</b></div>
+    <div class="n open"><span>Mon 21</span><b>🎲 Open</b></div>
+    <div class="n"><span>Tue 22</span><b>🥩 Toro</b></div>
+    <div class="n"><span>Wed 23</span><b>🍣 Zen</b></div>
   </div>
   <div class="note">Dress code: resort casual. Men: long pants or dress shorts and a collared or polo shirt. No flip-flops or sleeveless tops.</div>
 </section>
 
 <!-- SARAH -->
 <section class="page" id="sarah">
-  <h2>Sarah's badges</h2>
-  <p class="muted" style="margin:-6px 0 12px">At your own pace. Tap one when you've done it. <b id="badgescore"></b></p>
+  <div class="phead"><h2>Sarah's badges</h2><p>At your own pace. Tap one when you've done it · <b id="badgescore"></b></p></div>
   <div class="badges">
     <div class="bdg" data-id="b13"><div class="em">🐢</div><b>Chill Spot</b><small>Find your favorite quiet, shady spot</small></div>
     <div class="bdg" data-id="b14"><div class="em">🛝</div><b>Slide Star</b><small>Try a slide at Rockaway Bay</small></div>
@@ -387,11 +509,13 @@
 </section>
 
 <!-- PACKING -->
-<section class="page" id="pack">
-  <h2>Packing</h2>
+<section class="page split" id="pack">
+  <div class="phead"><h2>Packing</h2><p>Tap an item when it's in the bag</p></div>
   <div class="chips" data-group="pk"><button data-s="pk-sarah" class="on">💖 Sarah</button><button data-s="pk-flora">💛 Flora</button><button data-s="pk-neil">💜 Neil</button><button data-s="pk-ricardo">💙 Ricardo</button></div>
+  <div class="pkgrid">
 
   <div class="sub on card" id="pk-sarah">
+    <div class="pk-h"><div class="av" data-who="sarah"></div><b>Sarah</b></div>
     <div class="barlabel" id="sarah-label"></div><div class="bar"><i id="sarah-bar"></i></div>
     <ul class="check" data-list="sarahbag">
       <li class="grp">Swim and sun</li>
@@ -426,6 +550,7 @@
   </div>
 
   <div class="sub card" id="pk-flora">
+    <div class="pk-h"><div class="av" data-who="mom"></div><b>Flora</b></div>
     <div class="barlabel" id="mom-label"></div><div class="bar"><i id="mom-bar"></i></div>
     <ul class="check" data-list="mom2">
       <li class="grp">Documents and money</li>
@@ -456,6 +581,7 @@
   </div>
 
   <div class="sub card" id="pk-neil">
+    <div class="pk-h"><div class="av" data-who="neil"></div><b>Neil</b></div>
     <div class="barlabel" id="neil-label"></div><div class="bar"><i id="neil-bar"></i></div>
     <ul class="check" data-list="neil">
       <li class="grp">Documents</li>
@@ -481,6 +607,7 @@
   </div>
 
   <div class="sub card" id="pk-ricardo">
+    <div class="pk-h"><div class="av" data-who="dad"></div><b>Ricardo</b></div>
     <div class="barlabel" id="ricardo-label"></div><div class="bar"><i id="ricardo-bar"></i></div>
     <ul class="check" data-list="ricardo">
       <li class="grp">Documents</li>
@@ -504,13 +631,14 @@
       <li data-id="r16"><span class="box">✓</span><span class="txt">Medicines and toiletries</span></li>
     </ul>
   </div>
+  </div>
 </section>
 
 
 
 <!-- GOOD TO KNOW -->
 <section class="page" id="know">
-  <h2>Good to know</h2>
+  <div class="phead"><h2>Good to know</h2></div>
   <div class="tiles">
     <div class="tile"><div class="em">🕓</div><b>Time</b>4 hours ahead of California. 9 am at home = 1 pm here.</div>
     <div class="tile"><div class="em">🔌</div><b>Plugs</b>Same as the US.</div>
@@ -524,7 +652,8 @@
     <a href="https://commons.wikimedia.org/wiki/File:Saona_Island_December_2020.jpg">Danu Widjajanto</a> (CC BY-SA 4.0),
     <a href="https://commons.wikimedia.org/wiki/File:Fish_Frenzy_(5365820502).jpg">Allen McGregor</a> (CC BY 2.0),
     <a href="https://commons.wikimedia.org/wiki/File:Punta_Cana_beach.jpg">Fábio Alecrim</a> (CC BY-SA 4.0),
-    <a href="https://commons.wikimedia.org/wiki/File:Punta_Cana_sunset_7.jpg">CT Cooper</a> (public domain).
+    <a href="https://commons.wikimedia.org/wiki/File:Punta_Cana_sunset_7.jpg">CT Cooper</a> (public domain),
+    Oleg Yunakov (<a href="https://commons.wikimedia.org/wiki/File:2023_-_Playa_Bavaro_Punta_Cana_-_08.jpg">1</a>, <a href="https://commons.wikimedia.org/wiki/File:2023_-_Playa_Bavaro_Punta_Cana_-_01.jpg">2</a>; CC BY-SA 4.0).
     Hotel facts from the hotel's website, Dec 14, 2026.</div>
 </section>
 
@@ -560,6 +689,7 @@
   tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.t);b.scrollIntoView({inline:'center',block:'nearest'});}));
   const h=location.hash.slice(1); if(h && document.getElementById(h) && document.querySelector(`#tabs [data-t="${h}"]`)) show(h);
   window.addEventListener('load',()=>setTimeout(()=>window.scrollTo(0,0),0));
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go);document.querySelector(`#tabs [data-t="${b.dataset.go}"]`).scrollIntoView({inline:'center',block:'nearest'});}));
 
   // chips inside a page
   document.querySelectorAll('.chips').forEach(g=>{const bs=g.querySelectorAll('button');
