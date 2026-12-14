@@ -226,7 +226,7 @@
       <div class="mate m-sarah"><div class="av" data-who="sarah"></div><span class="role">Captain of Discovery</span><b>Sarah</b><p>First to find the coolest shells, the bluest pools and the next big adventure.</p><span class="when">The whole trip ✨</span></div>
       <div class="mate m-mom"><div class="av" data-who="mom"></div><span class="role">Captain of Serenity</span><b>Flora</b><p>Taking a real break from work: blue skies, sunshine and no to-do lists.</p><span class="when">The whole trip ☀️</span></div>
       <div class="mate m-neil"><div class="av" data-who="neil"></div><span class="role">Captain of Itineraries</span><b>Neil</b><p>Flying with us from San Francisco and keeping our plans on track.</p><span class="when">The whole trip 🌴</span></div>
-      <div class="mate m-dad"><div class="av" data-who="dad"></div><span class="role">Captain of Adventures</span><b>Ricardo</b><p>Sarah's partner for beach games, big waves and bigger adventures.</p><span class="when">Later part of the trip 🌊</span></div>
+      <div class="mate m-dad"><div class="av" data-who="dad"></div><span class="role">Captain of Adventures</span><b>Ricardo</b><p>Leads the way to big waves, hidden beaches and bigger adventures.</p><span class="when">Later part of the trip 🌊</span></div>
     </div>
   </div>
   <div class="card">
@@ -475,11 +475,12 @@
 <script>
   // illustrated portraits: skin tone and hair reflect each person's heritage
   // Flora: Chinese · Sarah: half Mexican, half Chinese · Neil: Indian · Ricardo: Mexican
+  // Sarah and Ricardo both have fair skin (Flora, 2026-12-14)
   const PEOPLE={
     mom:{name:'Flora',skin:'#f2d0b1',hair:'#16120f',style:'long',shirt:'#ffb703',bg:'#fff3b0'},
-    sarah:{name:'Sarah',skin:'#c68b5e',hair:'#24160e',style:'wavy',shirt:'#ff4fa3',bg:'#ffd1e8',bow:'#e0218a'},
+    sarah:{name:'Sarah',skin:'#f7dac6',hair:'#24160e',style:'wavy',shirt:'#ff4fa3',bg:'#ffd1e8',bow:'#e0218a'},
     neil:{name:'Neil',skin:'#9c6440',hair:'#121010',style:'short',shirt:'#9b5de5',bg:'#efe3ff'},
-    dad:{name:'Ricardo',skin:'#a86c43',hair:'#1a120d',style:'short',shirt:'#3a86ff',bg:'#dbeaff'}};
+    dad:{name:'Ricardo',skin:'#eec8a6',hair:'#1a120d',style:'short',shirt:'#3a86ff',bg:'#dbeaff'}};
   function portrait(k){const p=PEOPLE[k];let back='',front='',extra='';
     if(p.style==='long'){back=`<path d="M30 60 Q28 98 40 112 L80 112 Q92 98 90 60 Q88 34 60 32 Q32 34 30 60Z" fill="${p.hair}"/>`;}
     if(p.style==='wavy'){back=`<path d="M28 60 Q22 80 30 92 Q24 104 34 114 L86 114 Q96 104 90 92 Q98 80 92 60 Q88 32 60 31 Q32 32 28 60Z" fill="${p.hair}"/>`;
