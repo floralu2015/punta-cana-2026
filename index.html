@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Our Family Christmas in Punta Cana · Dec 2026</title>
+<title>Our Family Winter Holiday in Punta Cana · Dec 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
 <style>
@@ -20,21 +20,13 @@
   h1,h2,h3,.fun{font-family:"Fredoka","Nunito",sans-serif}
   .wrap{max-width:1060px;margin:0 auto;padding:0 18px 70px;position:relative;z-index:2}
 
-  /* falling sparkles */
+  /* confetti for the excitement meter and badges */
   #sky{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
   .flake{position:absolute;top:-40px;font-size:18px;opacity:.85;animation:fall linear infinite}
   @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 
-  /* string lights */
-  .lights{position:relative;height:34px;display:flex;justify-content:space-around;align-items:flex-start;z-index:3}
-  .lights::before{content:"";position:absolute;left:0;right:0;top:6px;height:12px;border-bottom:2px solid #5a4a7a;border-radius:0 0 50% 50%/0 0 100% 100%}
-  .bulb{width:14px;height:20px;border-radius:50% 50% 45% 45%;margin-top:14px;animation:blink 1.6s ease-in-out infinite}
-  .bulb:nth-child(4n+1){background:var(--pink);color:var(--pink)} .bulb:nth-child(4n+2){background:var(--yellow);color:var(--yellow);animation-delay:.4s}
-  .bulb:nth-child(4n+3){background:var(--blue);color:var(--blue);animation-delay:.8s} .bulb:nth-child(4n){background:var(--purple);color:var(--purple);animation-delay:1.2s}
-  @keyframes blink{0%,100%{box-shadow:0 0 14px 4px currentColor;opacity:1}50%{box-shadow:none;opacity:.45}}
-
   /* hero */
-  header{position:relative;text-align:center;padding:18px 18px 70px;z-index:2}
+  header{position:relative;text-align:center;padding:40px 18px 60px;z-index:2}
   .kicker{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--purple));color:#fff;font-weight:900;letter-spacing:.1em;padding:7px 16px;border-radius:999px;font-size:13px;box-shadow:0 4px 0 var(--purple-dk)}
   .script{font-family:"Pacifico",cursive;font-size:clamp(22px,3.4vw,32px);color:var(--pink);margin:16px 0 0;transform:rotate(-2deg)}
   h1{font-size:clamp(36px,6.4vw,68px);margin:4px 0 8px;line-height:1.02;
@@ -81,12 +73,7 @@
   .crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
   .mate{border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden;min-height:170px}
   .mate .av{width:84px;height:84px}
-  .mate .av svg,.family svg{display:block;width:100%;height:100%}
-  .family{display:flex;justify-content:center;gap:14px;margin:16px auto 4px;flex-wrap:wrap}
-  .family figure{margin:0;width:104px;text-align:center}
-  .family .pic{width:104px;height:104px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--pink),var(--purple),var(--blue),var(--yellow));box-shadow:0 8px 18px rgba(155,93,229,.25);animation:bob 3s ease-in-out infinite}
-  .family figure:nth-child(2) .pic{animation-delay:.4s}.family figure:nth-child(3) .pic{animation-delay:.8s}.family figure:nth-child(4) .pic{animation-delay:1.2s}
-  .family figcaption{font:900 15px "Fredoka";margin-top:6px}
+  .mate .av svg{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
   .mate b{display:block;font-family:"Fredoka";font-size:24px;margin:6px 0 2px}
   .mate .role{font-weight:900;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.95}
   .mate p{margin:8px 0 0;font-weight:700;font-size:14px;opacity:.97}
@@ -130,7 +117,6 @@
   .date b{display:block;font-family:"Fredoka";font-size:32px;line-height:1}
   .date span{font-size:12px;font-weight:900;text-transform:uppercase}
   .day.travel .date{background:linear-gradient(160deg,var(--blue),#5f9dff);box-shadow:0 5px 0 var(--blue-dk)}
-  .day.xmas .date{background:linear-gradient(160deg,var(--red),#ff8fa3);box-shadow:0 5px 0 #c9304e}
   .day .card{margin:0}
   .day ul{margin:8px 0 0;padding-left:20px} .day li{margin:5px 0}
   .dinner{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;border-radius:16px;background:linear-gradient(90deg,var(--butter),#fff);border:2px solid #ffe58a;font-weight:800}
@@ -189,27 +175,25 @@
   .note{background:var(--butter);border-left:6px solid var(--gold);border-radius:12px;padding:12px 14px;font-weight:800;margin-top:12px}
   footer{text-align:center;color:var(--muted);font-weight:800;font-size:13px;margin-top:30px}
   @media (max-width:600px){ .day{grid-template-columns:66px 1fr} .joiner{margin-left:0} .ap{font-size:24px} .deco{font-size:30px} }
-  @media (prefers-reduced-motion:reduce){ .flake,.bulb,.deco span{animation:none} }
-  @media print{ nav,#sky,.lights,.meter{display:none} section{display:block!important} body{background:#fff} .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid} }
+  @media (prefers-reduced-motion:reduce){ .flake,.deco span{animation:none} }
+  @media print{ nav,#sky,.meter{display:none} section{display:block!important} body{background:#fff} .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid} }
 </style>
 </head>
 <body>
 <div id="sky"></div>
-<div class="lights"><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i></div>
 
 <header>
-  <span class="kicker">🎄 FAMILY CHRISTMAS · DECEMBER 18–24, 2026 🌴</span>
-  <p class="script">¡Feliz Navidad from the beach!</p>
-  <h1>Our Family Christmas in Punta Cana</h1>
+  <span class="kicker">🌴 FAMILY WINTER HOLIDAY · DECEMBER 18–24, 2026 ☀️</span>
+  <p class="script">¡Vacaciones en familia!</p>
+  <h1>Our Winter Holiday in Punta Cana</h1>
   <p class="sub">Mom · Sarah · Neil · Dad · the whole crew! 🇩🇴</p>
-  <div class="family" id="familyPortrait"></div>
-  <div class="deco"><span>🌴</span><span>🎁</span><span>🦩</span><span>⭐</span><span>🐚</span></div>
+  <div class="deco"><span>🌴</span><span>🌺</span><span>🦩</span><span>⭐</span><span>🐚</span></div>
   <div class="count" id="count">
     <div><b id="cd-d">–</b><span>days</span></div>
     <div><b id="cd-h">–</b><span>hours</span></div>
     <div><b id="cd-m">–</b><span>minutes</span></div>
   </div>
-  <div class="countnote" id="countnote">until our Christmas adventure takes off ✈️</div>
+  <div class="countnote" id="countnote">until our beach adventure takes off ✈️</div>
   <div class="meter">
     <div class="top"><span>💖 Sarah's Excitement Meter</span><button id="hype">Tap to pump it up!</button></div>
     <div class="track"><i id="hypebar"></i></div>
@@ -233,13 +217,13 @@
 <!-- HOME -->
 <section id="home" class="on">
   <div class="card">
-    <span class="ribbon">THE CREW</span>
-    <h2>Meet our adventure crew 🎉</h2>
-    <p class="lead">A whole family, one big Christmas in the sun.</p>
+    <span class="ribbon">ALL CAPTAINS</span>
+    <h2>Meet our crew: everyone's a captain 🎉</h2>
+    <p class="lead">A whole family, one winter holiday in the sun.</p>
     <div class="crew">
-      <div class="mate m-sarah"><div class="av" data-who="sarah"></div><span class="role">Captain of Fun</span><b>Sarah</b><p>Fearless explorer, Spanish star in training, and the boss of the trip's best ideas.</p><span class="when">The whole trip ✨</span></div>
-      <div class="mate m-mom"><div class="av" data-who="mom"></div><span class="role">Chief Trip Planner</span><b>Mom</b><p>Keeper of the plans, the snacks and the sunscreen. Loves blue skies and sunshine.</p><span class="when">The whole trip ☀️</span></div>
-      <div class="mate m-neil"><div class="av" data-who="neil"></div><span class="role">Adventure Buddy</span><b>Neil</b><p>Flying with us from San Francisco and ready for beach days.</p><span class="when">The whole trip 🌴</span></div>
+      <div class="mate m-sarah"><div class="av" data-who="sarah"></div><span class="role">Captain of Being Cute</span><b>Sarah</b><p>Fearless explorer, Spanish star in training, and the boss of the trip's best ideas.</p><span class="when">The whole trip ✨</span></div>
+      <div class="mate m-mom"><div class="av" data-who="mom"></div><span class="role">Captain of Being Spoiled</span><b>Mom</b><p>Off duty this week: blue skies, sunshine and someone else carrying the beach bag.</p><span class="when">The whole trip ☀️</span></div>
+      <div class="mate m-neil"><div class="av" data-who="neil"></div><span class="role">Captain of Fun</span><b>Neil</b><p>Flying with us from San Francisco and in charge of beach days and good times.</p><span class="when">The whole trip 🌴</span></div>
       <div class="mate m-dad"><div class="av" data-who="dad"></div><span class="role">Captain of Adventures</span><b>Dad</b><p>Sarah's partner for beach games, big waves and bigger adventures.</p><span class="when">Later part of the trip 🌊</span></div>
     </div>
   </div>
@@ -249,7 +233,7 @@
       <div class="tile"><div class="em">🌙</div><b>Thu, Dec 17 · night</b>Off to the airport in the evening. Our first flight leaves just after midnight!</div>
       <div class="tile"><div class="em">🏝️</div><b>Fri, Dec 18 · afternoon</b>Land in Punta Cana and say ¡Hola! to the beach.</div>
       <div class="tile"><div class="em">🐠</div><b>Dec 19–23</b>Beach, pools, adventures and family dinners, with Dad joining us for the later part.</div>
-      <div class="tile"><div class="em">🎄</div><b>Thu, Dec 24 · Christmas Eve</b>Fly home and land just before midnight. Santa comes right after us!</div>
+      <div class="tile"><div class="em">🏡</div><b>Thu, Dec 24 · fly home</b>Fly home and land in San Francisco just before midnight.</div>
     </div>
   </div>
   
@@ -304,12 +288,12 @@
       <li>Evening: pack, and ask the hotel what time checkout is</li></ul>
       <div class="dinner"><span class="em">🍣</span><div><b>Dinner: Zen · 6:30 PM</b><br>Reserved. A tasty encore for our last night!</div></div></div></div>
 
-  <div class="day xmas"><div class="date"><span>Thu</span><b>24</b><span>Dec</span></div>
-    <div class="card"><h3>🎄 Christmas Eve: home for Santa!</h3><ul>
+  <div class="day travel"><div class="date"><span>Thu</span><b>24</b><span>Dec</span></div>
+    <div class="card"><h3>🏡 Travel day: home sweet home</h3><ul>
       <li>Breakfast and one last look at the ocean</li>
       <li>Head to the airport about 3 hours before our afternoon flight</li>
       
-      <li>Change planes in Miami, then land in San Francisco just before midnight. Santa arrives right after us 🎅</li></ul></div></div>
+      <li>Change planes in Miami, then land in San Francisco just before midnight 🌙</li></ul></div></div>
 </section>
 
 <!-- DINING -->
@@ -386,8 +370,8 @@
     </div>
   </div>
   <div class="card">
-    <h2>Coming home: Thursday, Dec 24 🎄🏡</h2>
-    <p class="lead">Christmas Eve travel day</p>
+    <h2>Coming home: Thursday, Dec 24 🏡</h2>
+    <p class="lead">Travel day home</p>
     <div class="flight key">
       <div><div class="ap">PUJ<small>Punta Cana</small></div></div>
       <div class="mid"><span class="plane">✈️</span></div>
@@ -422,7 +406,6 @@
       <li data-id="m9"><span class="box">✓</span><span class="txt">Sunglasses + hat</span></li>
       <li data-id="m10"><span class="box">✓</span><span class="txt">Swimsuits, cover-up, sandals</span></li>
       <li data-id="m11"><span class="box">✓</span><span class="txt">Dinner outfits for 4 reservations</span></li>
-      <li data-id="m14"><span class="box">✓</span><span class="txt">A festive outfit for Christmas Eve 🎄</span></li>
       <li data-id="m12"><span class="box">✓</span><span class="txt">Hoodie for the plane</span></li>
       <li data-id="m13"><span class="box">✓</span><span class="txt">Reusable water bottles</span></li>
     </ul>
@@ -475,12 +458,12 @@
       <div><b>¿Dónde está el baño?</b><span>Where is the bathroom?</span></div>
       <div><b>Una mesa para cuatro</b><span>A table for four</span></div>
       <div><b>¡Qué bonito!</b><span>How beautiful!</span></div>
-      <div><b>¡Feliz Navidad!</b><span>Merry Christmas! 🎄</span></div>
+      <div><b>¡Felices vacaciones!</b><span>Happy holidays! 🌴</span></div>
     </div>
   </div>
 </section>
 
-<footer>Made with 💖💙 for our family Christmas · Checkmarks, stars and badges save in this browser</footer>
+<footer>Made with 💖💙 for our family winter holiday · Checkmarks, stars and badges save in this browser</footer>
 </div>
 
 <script>
@@ -504,17 +487,10 @@
       <circle cx="51" cy="62" r="2.8" fill="#2b1d4a"/><circle cx="69" cy="62" r="2.8" fill="#2b1d4a"/>
       <circle cx="45" cy="70" r="4" fill="#ff8fab" opacity=".45"/><circle cx="75" cy="70" r="4" fill="#ff8fab" opacity=".45"/>
       <path d="M52 71 Q60 78 68 71" stroke="#2b1d4a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-      <path d="M36 40 Q56 8 90 22 L88 36 Q62 28 38 46Z" fill="#ff4d6d"/><rect x="33" y="38" width="56" height="9" rx="4.5" transform="rotate(-9 61 42)" fill="#fff"/><circle cx="92" cy="22" r="6" fill="#fff"/>${extra}</svg>`;}
+      ${extra}</svg>`;}
   document.querySelectorAll('.av[data-who]').forEach(el=>el.innerHTML=portrait(el.dataset.who));
-  document.getElementById('familyPortrait').innerHTML=['mom','sarah','neil','dad'].map(k=>`<figure><div class="pic">${portrait(k)}</div><figcaption>${PEOPLE[k].name}</figcaption></figure>`).join('');
 
-  // falling holiday sparkles
-  const sky=document.getElementById('sky'), bits=['❄️','✨','⭐','🌺','❄️','✨','💖','💙','🎄'];
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for(let i=0;i<22;i++){const f=document.createElement('span');f.className='flake';f.textContent=bits[i%bits.length];
-      f.style.left=Math.random()*100+'vw';f.style.fontSize=(12+Math.random()*14)+'px';
-      f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';sky.appendChild(f);}
-  }
+  const sky=document.getElementById('sky');
   // tabs
   const tabs=document.querySelectorAll('#tabs button');
   function show(t){tabs.forEach(x=>x.classList.toggle('on',x.dataset.t===t));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));}
@@ -525,8 +501,8 @@
   // countdown to takeoff
   const takeoff=Date.UTC(2026,11,18,8,31), landHome=Date.UTC(2026,11,25,7,27);
   function tick(){const now=Date.now(),note=document.getElementById('countnote'),c=document.getElementById('count');
-    if(now>=landHome){c.style.display='none';note.textContent='Welcome home! ¡Feliz Navidad! 🎄';return;}
-    if(now>=takeoff){c.style.display='none';note.textContent='We are on our Christmas adventure! 🌴☀️';return;}
+    if(now>=landHome){c.style.display='none';note.textContent='Welcome home! 🏡';return;}
+    if(now>=takeoff){c.style.display='none';note.textContent='We are on our beach adventure! 🌴☀️';return;}
     const s=Math.floor((takeoff-now)/1000);
     document.getElementById('cd-d').textContent=Math.floor(s/86400);
     document.getElementById('cd-h').textContent=Math.floor(s%86400/3600);
