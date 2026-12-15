@@ -18,32 +18,39 @@
     --ink:#4a2d44; --ink-soft:#8a6f82; --line:#ffd0e6; --shadow:0 6px 20px rgba(255,95,162,.16);
   }
   *{box-sizing:border-box}
-  body{margin:0;color:var(--ink);font-family:'Nunito',system-ui,sans-serif;line-height:1.5;font-size:15px;
+  body{margin:0;color:var(--ink);font-family:'Nunito',system-ui,sans-serif;line-height:1.55;font-size:16px;
     background:radial-gradient(1200px 600px at 85% -10%,#ffe9f4 0%,transparent 60%),radial-gradient(1000px 600px at -10% 110%,#efe4ff 0%,transparent 55%),linear-gradient(160deg,#fff6fb 0%,#fdeaf6 45%,#f3e9ff 100%);
     background-attachment:fixed;min-height:100vh}
   h1,h2,h3{font-family:'Baloo 2',cursive;font-weight:700;margin:0;color:var(--ink);line-height:1.2}
   a{color:var(--grape-deep)}
-  .wrap{max-width:1180px;margin:0 auto;padding:20px 20px 48px;position:relative;z-index:1}
+  .wrap{max-width:1240px;margin:0 auto;padding:24px 18px 56px;position:relative;z-index:1}
 
-  /* floating things */
+  /* floating things: slow, gentle, always drifting (Flora, Dec 14: "make them float around") */
   .bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .bg-deco span{position:absolute;font-size:24px;opacity:.22;animation:float 11s ease-in-out infinite}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-20px) rotate(12deg)}}
+  .bg-deco span{position:absolute;font-size:34px;opacity:.5;animation:drift 19s ease-in-out infinite;will-change:transform}
+  .bg-deco span.b{animation-name:drift2;animation-duration:23s}
+  .bg-deco span.up{top:104%;opacity:0;animation:rise 38s linear infinite}
+  .t67{font-family:'Baloo 2',cursive;font-weight:800;color:var(--grape);letter-spacing:-.02em;line-height:1}
+  @keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(46px,-70px) rotate(16deg)}50%{transform:translate(-24px,-130px) rotate(-10deg)}75%{transform:translate(-58px,-50px) rotate(9deg)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) rotate(0) scale(1)}30%{transform:translate(-60px,50px) rotate(-14deg) scale(1.12)}60%{transform:translate(30px,110px) rotate(12deg) scale(.92)}85%{transform:translate(50px,30px) rotate(-6deg)}}
+  @keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.5}50%{transform:translate(60px,-58vh) rotate(180deg)}92%{opacity:.5}100%{transform:translate(-30px,-118vh) rotate(360deg);opacity:0}}
 
-  /* compact header */
-  .hero{background:linear-gradient(135deg,#ff7db5,#9b5de5 60%,#6f8cff);color:#fff;padding:14px 16px 12px;text-align:center;position:relative;overflow:hidden}
-  .hero::after{content:"🌺";position:absolute;right:-6px;bottom:-14px;font-size:64px;opacity:.2;transform:rotate(-12deg)}
-  .hero::before{content:"🌴";position:absolute;left:8px;top:6px;font-size:30px;opacity:.22}
-  .hero h1{font-size:clamp(22px,5.4vw,34px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.15)}
+  /* header: bigger, with floating things */
+  .hero{background:linear-gradient(135deg,#ff7db5,#9b5de5 60%,#6f8cff);color:#fff;padding:30px 18px 26px;text-align:center;position:relative;overflow:hidden}
+  .hero h1,.hero p{position:relative;z-index:1}
+  .hero h1{font-size:clamp(30px,6vw,56px);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.18)}
   .gradient-text{background:linear-gradient(90deg,#fff2b0,#ffb3d4,#fff,#c8a8f0,#9ffcff,#fff2b0);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite}
   @keyframes shine{to{background-position:200% center}}
-  .hero p{margin:2px 0 0;font-size:13.5px;font-weight:800;opacity:.96}
+  .hero p{margin:6px 0 0;font-size:17px;font-weight:800;opacity:.97}
+  .hfloat span{position:absolute;font-size:38px;opacity:.5;animation:drift 16s ease-in-out infinite;will-change:transform}
+  .hfloat span.b{animation-name:drift2;animation-duration:20s}
+  .hfloat .t67{color:#fff;font-size:40px}
 
   /* one page per button */
   nav.tabs{position:sticky;top:0;z-index:50;background:rgba(255,246,251,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  nav.tabs .row{max-width:1180px;margin:0 auto;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.tabs .row{max-width:1240px;margin:0 auto;padding:10px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   nav.tabs .row::-webkit-scrollbar{display:none}
-  nav.tabs button{flex:0 0 auto;border:0;background:transparent;font:800 14px 'Nunito';color:var(--ink-soft);padding:8px 13px;border-radius:999px;white-space:nowrap;cursor:pointer}
+  nav.tabs button{flex:0 0 auto;border:0;background:transparent;font:800 15px 'Nunito';color:var(--ink-soft);padding:9px 15px;border-radius:999px;white-space:nowrap;cursor:pointer}
   nav.tabs button.on{background:linear-gradient(135deg,var(--pink),var(--grape));color:#fff}
   .page{display:none;animation:pop .25s ease}
   .page.on{display:block}
@@ -56,8 +63,8 @@
   .chips button.on{background:var(--grape);border-color:var(--grape);color:#fff}
   .sub{display:none} .sub.on{display:block}
 
-  .card{background:#fff;border:3px solid #fff;border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
-  .card h3{font-size:19px;margin-bottom:4px}
+  .card{background:#fff;border:3px solid #fff;border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+  .card h3{font-size:21px;margin-bottom:6px}
   .muted{color:var(--ink-soft)}
   .facts{margin:8px 0 0;padding-left:18px} .facts li{margin:4px 0}
   .note{background:var(--pink-cloud);border-left:5px solid var(--pink-soft);border-radius:12px;padding:10px 12px;font-weight:700;margin-top:10px;color:var(--ink-soft);font-size:14px}
@@ -66,11 +73,11 @@
   .crew{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   @media (max-width:1000px){.crew{grid-template-columns:repeat(2,1fr)}}
   .mate{border-radius:18px;padding:14px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-  .mate .av{width:64px;height:64px}
+  .mate .av{width:72px;height:72px}
   .mate .av svg{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
   .mate .role{display:block;margin-top:8px;white-space:nowrap;font-weight:900;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
-  .mate b{display:block;font-family:'Baloo 2';font-size:22px;line-height:1.1}
-  .mate p{margin:4px 0 0;font-weight:700;font-size:13px}
+  .mate b{display:block;font-family:'Baloo 2';font-size:24px;line-height:1.1}
+  .mate p{margin:4px 0 0;font-weight:700;font-size:14px}
   .mate::after{content:"";position:absolute;right:-30px;bottom:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.18)}
   .m-sarah{background:linear-gradient(135deg,var(--pink),#ff8cc6)}
   .m-mom{background:linear-gradient(135deg,var(--yellow),var(--gold));color:#3d2e00}
@@ -162,7 +169,7 @@
   .tile .em{font-size:24px} .tile b{display:block;font-family:'Baloo 2';font-size:16px}
   .credits{font-size:11.5px;color:var(--ink-soft);margin-top:18px;text-align:center}
   .credits a{color:var(--ink-soft)}
-  @media (prefers-reduced-motion:reduce){.bg-deco span,.gradient-text{animation:none}}
+  @media (prefers-reduced-motion:reduce){.gradient-text{animation:none}}
   /* cover photo + at a glance (landing) */
   .cover{position:relative;height:270px;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px;border:3px solid #fff}
   .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
@@ -217,18 +224,23 @@
   .check{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
   .check li.grp{grid-column:1/-1}
   @media (max-width:480px){
-    .pgrid{gap:8px}.pc img{height:104px}.pc .em{height:104px;font-size:36px}.pc .body{padding:8px 9px 10px}.pc b{font-size:15px}.pc p{font-size:12.5px}
-    .wide img{height:150px}.check li{padding:6px 2px;font-size:14px}.card{padding:14px}
-    .badges{grid-template-columns:repeat(3,1fr);gap:8px}.bdg{padding:10px 4px}.bdg .em{font-size:26px}.bdg b{font-size:13.5px}.bdg small{font-size:11px}
-    .hero h1{font-size:21px}.hero p{font-size:12px}
-    .cover{height:140px}.cover .cap{padding:24px 12px 10px}.cover .cap b{font-size:18px}.cover .cap span{font-size:12px}
-    .glance{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.glance button{padding:9px 10px;gap:8px}.glance .em{font-size:22px}.glance b{font-size:14.5px}.glance small{font-size:12px}
-    .crew{gap:8px}.mate{padding:11px}.mate .av{width:52px;height:52px}.mate p{font-size:12.5px}
-    .dhead{height:170px}
-    .phead h2{font-size:24px}
-    .tiles{gap:8px}.tile{padding:10px;font-size:13px}.tile .em{font-size:20px}.tile b{font-size:15px}
+    .wrap{padding:20px 14px 44px}
+    .pgrid{gap:12px}.pc img{height:132px}.pc .em{height:120px;font-size:38px}.pc .body{padding:10px 11px 12px}.pc b{font-size:16.5px}.pc p{font-size:14px}
+    .wide img{height:170px}.check li{padding:8px 3px;font-size:15px}.card{padding:18px}
+    .badges{grid-template-columns:repeat(2,1fr);gap:10px}.bdg{padding:14px 8px}.bdg .em{font-size:34px}.bdg b{font-size:16px}.bdg small{font-size:13px}
+    .hero{padding:24px 14px 20px}.hero h1{font-size:29px}.hero p{font-size:14.5px}.hfloat span{font-size:28px}.hfloat .t67{font-size:30px}
+    .cover{height:210px}.cover .cap{padding:30px 14px 12px}.cover .cap b{font-size:23px}.cover .cap span{font-size:13.5px}
+    .glance{grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.glance button{padding:13px 12px;gap:10px}.glance .em{font-size:28px}.glance b{font-size:16.5px}.glance small{font-size:13px}
+    .crew{gap:10px}.mate{padding:14px}.mate .av{width:62px;height:62px}.mate p{font-size:13.5px}
+    .dhead{height:180px}
+    .phead h2{font-size:28px}
+    .tiles{gap:10px}.tile{padding:13px;font-size:14.5px}.tile .em{font-size:26px}.tile b{font-size:16.5px}
+    .hl img{width:84px;height:84px}
+    .mosaic{grid-auto-rows:130px}
+    .stats{gap:10px}.stat b{font-size:30px}
+    .spots span{font-size:15px;padding:11px 6px}
+    nav.tabs button{font-size:15px;padding:10px 15px}
   }
-
 
   /* day header: photo with the title on it */
   .dhead{position:relative;height:150px;overflow:hidden;flex:0 0 auto}
@@ -244,7 +256,6 @@
   .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:110px;gap:8px}
   .mosaic figure{margin:0;position:relative;border-radius:14px;overflow:hidden;border:2px solid #fff;box-shadow:var(--shadow)}
   .mosaic figure.big{grid-column:span 2;grid-row:span 2}
-  .mosaic figure:last-child{grid-column:span 2}
   .mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;color:#fff;font:800 13px 'Nunito';background:linear-gradient(transparent,rgba(45,12,55,.6))}
 
@@ -253,6 +264,15 @@
 
   /* packing: people buttons */
   .pkside .av,.pkside small,.pkside .mini,.pkside .prole{display:none}
+  .pkgrid{display:grid;grid-template-columns:minmax(0,1fr)}
+  .check li.own input{width:100%}
+  .pkgrid>.sub{display:block;grid-area:1/1;visibility:hidden;margin:0}
+  .pkgrid>.sub.on{visibility:visible}
+  .check li.own{cursor:default}
+  .check li.own .box{cursor:pointer;border-style:dashed}
+  .check li.own input{flex:1;min-width:0;border:0;border-bottom:1.5px dashed var(--line);background:transparent;font:inherit;color:var(--ink);padding:0 0 2px;outline:none}
+  .check li.own input::placeholder{color:#c9b3c3}
+  .check li.own.done input{text-decoration:line-through;color:#b9a6b5}
 
   /* new building blocks (all sizes) */
   .hl-strip{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin-top:12px;padding:4px 2px 8px}
@@ -295,131 +315,191 @@
   .spots span.got{border-style:solid;border-color:var(--grape);background:linear-gradient(135deg,var(--pink-cloud),#f4ecff)}
   .spots span.got::after{content:" ✓";color:var(--grape-deep)}
 
-  /* laptop: natural sizes, more content, even columns */
+  /* laptop and up: grand, stacked, and screen adaptive (Flora, Dec 14: "whatever screen size, you need to fill the space").
+     Width always fills the screen; sizes and photo heights scale with the screen; sections stack top to bottom. */
   @media (min-width:900px){
-    nav.tabs .row{justify-content:center}
-    .hero{padding:16px 16px 12px}
-    .wrap{padding:18px 24px 28px}
+    body{font-size:clamp(16px,calc(9px + .55vw),21px)}
+    .wrap{max-width:none;padding:clamp(24px,2.2vw,44px) clamp(22px,3.4vw,72px) 56px}
+    nav.tabs .row{max-width:none;justify-content:center;padding:10px 18px;gap:8px}
+    nav.tabs button{font-size:clamp(15px,calc(8px + .55vw),20px);padding:.6em 1.15em}
+    .hero{padding:clamp(30px,2.8vw,56px) 24px clamp(26px,2.4vw,48px)}
+    .hero h1{font-size:clamp(40px,4vw,80px)}
+    .hero p{font-size:clamp(17px,1.25vw,24px)}
+    .hfloat span{font-size:clamp(38px,3.2vw,64px)}
     .wide-only{display:block}
     .split>.chips{display:none}
     .split .sub{display:block}
-    .card{margin:0}
-    .phead{margin-bottom:12px}
+    .card{margin:0;padding:clamp(22px,1.8vw,36px) clamp(24px,2vw,40px);border-radius:24px}
+    .card h3{font-size:1.4em}
+    .sec-h{font-size:1.45em;margin:0 0 .6em}
+    .sec-card h3 small{font-size:.62em}
+    .phead{margin-bottom:clamp(18px,1.6vw,30px)}
+    .phead h2{font-size:clamp(34px,2.7vw,54px)}
+    .phead p{font-size:1em}
+    .fill{display:grid;gap:clamp(20px,1.8vw,36px)}
 
-    #crew .cover{height:230px}
-    .hl-strip{justify-content:space-between;background:#fff;border-radius:18px;padding:14px 22px;box-shadow:var(--shadow);margin-top:14px}
-    .hl{flex:1;width:auto}.hl img{width:88px;height:88px}
+    /* crew */
+    #crew .cover{height:clamp(300px,27vw,560px);margin-bottom:clamp(18px,1.6vw,30px)}
+    .cover .cap{padding:70px 2.2vw 1.8vw}.cover .cap b{font-size:clamp(32px,2.8vw,58px)}.cover .cap span{font-size:clamp(16px,1.15vw,22px)}
+    .crew{gap:clamp(16px,1.4vw,28px)}
+    .mate{padding:clamp(20px,1.7vw,34px);border-radius:24px}
+    .mate .av{width:clamp(88px,7vw,140px);height:clamp(88px,7vw,140px)}
+    .mate .role{font-size:.78em;margin-top:.9em}
+    .mate b{font-size:clamp(28px,2.2vw,44px)}
+    .mate p{font-size:.95em;margin-top:.4em}
+    .glance{gap:clamp(16px,1.4vw,28px);margin-top:clamp(18px,1.6vw,30px)}
+    .glance button{padding:1.1em 1.3em;gap:.9em;border-radius:22px}
+    .glance .em{font-size:2.3em}.glance b{font-size:1.3em}.glance small{font-size:.92em}
+    .hl-strip{justify-content:space-between;background:#fff;border-radius:24px;padding:1.4em 2em;box-shadow:var(--shadow);margin-top:clamp(18px,1.6vw,30px)}
+    .hl{flex:1;width:auto}.hl img{width:clamp(110px,8.4vw,170px);height:clamp(110px,8.4vw,170px)}.hl span{font-size:.95em;margin-top:.6em}
 
-    .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .fgrid>.sub>.card{height:100%;display:flex;flex-direction:column}
-    .fgrid .fnote{margin-top:auto}
-    #fl-tips{grid-column:1/-1}
-    #fl-tips .facts{columns:3;column-gap:32px;margin:0} #fl-tips .facts li{break-inside:avoid;margin:2px 0}
+    /* flights: Going, then Home, then tips; each trip's two legs sit in one row */
+    .legs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.2em;margin-top:.8em}
+    .legs .flight{margin:0;padding:1.2em 1.4em}
+    .legs .layover{max-width:12em;background:var(--pink-cloud);border:2px dashed var(--pink-soft);border-radius:16px;padding:.8em 1em;font-size:.88em}
+    .ap{font-size:2.2em}.ap small{font-size:.38em}.ft{font-size:1.12em}.tz{font-size:.8em}.mid{font-size:.85em}.mid .plane{font-size:1.7em}
+    .fmeta{font-size:.9em}
+    .fnote{font-size:.97em;padding:.9em 1.2em;margin-top:1.1em;gap:.4em 2em}
+    .fgrid .muted{font-size:1em}
+    #fl-tips .facts{columns:2;column-gap:3em;margin:0}#fl-tips .facts li{break-inside:avoid;margin:0 0 .5em}
 
-    .hgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:start}
-    .hgrid .mosaic{grid-template-columns:repeat(3,1fr);grid-auto-rows:178px;gap:10px}
+    /* hotel: photos together on top, words below at full width */
+    .hgrid .mosaic{grid-template-columns:repeat(5,1fr);grid-auto-rows:clamp(150px,14vw,300px);gap:clamp(10px,.9vw,18px)}
     .hgrid .mosaic figure:last-child{grid-column:auto}
-    .stats{grid-template-columns:repeat(6,1fr);margin-top:12px}
-    .hside{display:flex;flex-direction:column;gap:14px}
-    .hside .card{font-size:14.5px;padding:16px 18px}.hside .facts li{margin:3px 0}
+    .mosaic figure{border-radius:20px}
+    .mosaic figcaption{font-size:.95em;padding:1.6em .9em .6em}
+    .stats{grid-template-columns:repeat(6,1fr);gap:clamp(12px,1vw,20px);margin-top:clamp(14px,1.2vw,24px)}
+    .stat{padding:1.1em .5em;border-radius:18px}.stat b{font-size:2.5em}.stat span{font-size:.9em}
+    .hside{display:grid;gap:clamp(20px,1.8vw,36px)}
+    .hside .facts{columns:2;column-gap:3em;margin-top:.6em}.hside .facts li{break-inside:avoid;margin:0 0 .5em}
 
-    .tdgrid{display:grid;grid-template-columns:2.6fr 1fr;gap:18px;align-items:start}
-    #td-hotel .pgrid{grid-template-columns:repeat(4,1fr)}
-    .tdgrid .pc img{height:100px}
-    .tdgrid .pc .body{padding:9px 11px 11px}.tdgrid .pc b{font-size:16px}.tdgrid .pc p{font-size:13px}
-    #td-out .pgrid{grid-template-columns:1fr}
-    #td-out .pc{display:grid;grid-template-columns:118px 1fr}
-    #td-out .pc img{height:100%;min-height:128px}
-    .xcard{margin-top:14px}
-    .xgrid{grid-template-columns:repeat(5,1fr)}
+    /* things to do: at the hotel, then trips out, then more fun */
+    #td-hotel .pgrid{grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.3vw,26px)}
+    #td-out .pgrid{grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.3vw,26px)}
+    .pc{border-radius:20px}
+    .tdgrid .pc img{height:clamp(170px,13vw,280px)}
+    #td-out .pc img{height:clamp(200px,16vw,340px)}
+    .pc .body{padding:.9em 1em 1em}.pc b{font-size:1.22em}.pc p{font-size:.93em}.pc .inc{font-size:.8em;padding:.2em .8em}
+    .pick .star{font-size:1.7em}
+    .xcard{margin-top:clamp(20px,1.8vw,36px)}
+    .xgrid{grid-template-columns:repeat(5,1fr);gap:clamp(10px,.9vw,18px)}
+    .x{padding:.8em 1em;font-size:.88em;border-radius:14px}.x .em{font-size:1.9em}.x b{font-size:1.1em}
 
-    .days{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    /* day by day */
+    .days{grid-template-columns:repeat(4,1fr)}
     .days>.sub>.card{height:100%}
-    .dhead{height:78px}
-    .dcap{padding:20px 12px 6px}.dcap h3{font-size:18px}
-    .day .dbody{padding:10px 14px 12px}
-    .day .timeline{font-size:13px;margin:2px 0 8px}
-    .day .timeline li{padding-bottom:4px}
-    .day .dinner{padding:7px 10px;font-size:13.5px}
-    .rcard{margin-top:12px;padding:12px 18px}.rcard h3{margin-bottom:6px}.r{padding:6px 10px}
-    .rgrid{grid-template-columns:repeat(5,1fr)}
+    .dhead{height:clamp(140px,11vw,240px)}
+    .dcap{padding:2em 1em .7em}.dcap h3{font-size:1.4em}.dcap .dlabel{font-size:.8em}
+    .day .dbody{padding:1em 1.1em 1.1em}
+    .day .timeline{font-size:.95em;margin:2px 0 .8em}
+    .day .timeline li{padding-bottom:.5em}
+    .day .dinner{padding:.6em .8em;font-size:.95em}
+    .rcard{margin-top:clamp(20px,1.8vw,36px)}
+    .rgrid{grid-template-columns:repeat(5,1fr);gap:clamp(10px,.9vw,18px)}.r{padding:.8em 1em;font-size:.88em;border-radius:14px}.r .em{font-size:1.9em}.r b{font-size:1.1em}
 
-    #dining .pgrid{grid-template-columns:repeat(4,1fr)}
-    #dining .pc img{height:128px}
-    #dining .pc .body{min-height:100px}
-    .mini-r img{height:70px}
-    .week{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:14px}
-    .mcard-wrap{margin-top:14px}
-    .mgrid{grid-auto-flow:row;grid-template-columns:repeat(7,1fr);grid-auto-columns:auto;overflow:visible}
-    .meals3{grid-template-columns:repeat(3,1fr);margin-top:14px}
+    /* meals */
+    #dining .pgrid{grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.3vw,26px)}
+    #dining .pc img{height:clamp(180px,14vw,300px)}
+    .week{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1vw,20px);margin:0}
+    .week .n{padding:.9em}.week b{font-size:1.35em}.week span{font-size:.8em}
+    .mcard-wrap{margin:0}
+    .mgrid{grid-auto-flow:row;grid-template-columns:repeat(7,1fr);grid-auto-columns:auto;overflow:visible;gap:clamp(12px,1vw,20px)}
+    .mini-r{border-radius:16px}.mini-r img{height:clamp(100px,8vw,180px)}.mini-r div{padding:.6em .75em .75em}.mini-r b{font-size:1.05em}.mini-r small{font-size:.84em}
+    .meals3{grid-template-columns:repeat(3,1fr);margin:0;gap:clamp(16px,1.3vw,26px)}
+    .mcard{padding:1.1em 1.3em;border-radius:20px}.mcard .em{font-size:2.1em}.mcard b{font-size:1.22em}.mcard p{font-size:.93em}
 
-    .sgrid{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
-    .badges{grid-template-columns:repeat(4,1fr);gap:12px}
-    .bdg{padding:18px 10px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-    .bdg .em{font-size:40px}.bdg b{font-size:17px}.bdg small{font-size:13px}
-    .sside{margin-top:0}
-    .spots{grid-template-columns:repeat(8,1fr)}
-    .sleft .spot{margin-top:12px}
-    .sside{gap:10px}.sside .card{padding:14px 18px}.sside .tags span{font-size:12px;padding:3px 9px}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two .facts{font-size:14px;padding-left:16px}
+    /* Sarah: badges, spot it, then four small cards */
+    .sgrid,.sleft{display:grid;gap:clamp(20px,1.8vw,36px)}
+    .badges{grid-template-columns:repeat(6,1fr);gap:clamp(12px,1vw,20px)}
+    .bdg{padding:1.2em .8em;min-height:clamp(160px,12vw,250px);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px}
+    .bdg .em{font-size:3em}.bdg b{font-size:1.15em}.bdg small{font-size:.85em}
+    .sleft .spot{margin:0}
+    .spots{grid-template-columns:repeat(8,1fr);gap:clamp(10px,.9vw,18px)}.spots span{padding:.9em .5em;font-size:1em;border-radius:14px}
+    .sside{grid-template-columns:1fr 1fr;gap:clamp(20px,1.8vw,36px);margin:0}
+    .sside .tags span{font-size:.92em;padding:.35em .9em}
+    .two{grid-template-columns:1fr 1fr;gap:1.2em}
+    #mystars{font-size:1em}
 
-    .pkwrap{display:grid;grid-template-columns:270px 1fr;grid-template-rows:auto 1fr;gap:12px 16px;align-items:start}
-    .pkside{grid-column:1;grid-row:1;flex-direction:column;flex-wrap:nowrap;margin:0;gap:10px}
+    /* packing: people on the left, one list on the right; every list card is the same height */
+    .pkwrap{grid-template-columns:clamp(280px,22vw,420px) 1fr;grid-template-rows:auto 1fr;align-items:start}
+    .pkside{grid-column:1;grid-row:1;flex-direction:column;flex-wrap:nowrap;margin:0;gap:clamp(12px,1vw,18px)}
     .pkgrid{grid-column:2;grid-row:1/3}
     .pktips{grid-column:1;grid-row:2;margin:0}
-    .pkside button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-radius:18px;border:2px solid #fff;background:#fff;box-shadow:var(--shadow);color:var(--ink)}
+    .pkside button{display:flex;align-items:center;gap:.9em;text-align:left;padding:.9em 1.1em;border-radius:20px;border:2px solid #fff;background:#fff;box-shadow:var(--shadow);color:var(--ink);font-size:1em}
     .pkside .emo{display:none}
-    .pkside .av{display:block;width:50px;height:50px;flex:0 0 auto}
+    .pkside .av{display:block;width:3.6em;height:3.6em;flex:0 0 auto}
     .pkside .av svg{display:block;width:100%;height:100%;border-radius:50%}
     .pkside .pkn{flex:1}
-    .pkside b{display:block;font-family:'Baloo 2';font-size:19px;line-height:1.1}
-    .pkside small{display:block;font-weight:800;font-size:12.5px;color:var(--ink-soft)}
-    .pkside .prole{display:block;font:900 10.5px 'Nunito';letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
-    .pkside .mini{display:block;height:6px;border-radius:99px;background:var(--grape-pale);margin-top:5px;overflow:hidden}
+    .pkside b{display:block;font-family:'Baloo 2';font-size:1.35em;line-height:1.1}
+    .pkside small{display:block;font-weight:800;font-size:.85em;color:var(--ink-soft)}
+    .pkside .prole{display:block;font:900 .7em 'Nunito';letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+    .pkside .mini{display:block;height:7px;border-radius:99px;background:var(--grape-pale);margin-top:6px;overflow:hidden}
     .pkside .mini i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--grape));transition:width .3s}
-    .pkside button[data-s="pk-sarah"]{border-left:7px solid var(--pink)} .pkside button[data-s="pk-flora"]{border-left:7px solid var(--gold)}
-    .pkside button[data-s="pk-neil"]{border-left:7px solid var(--grape)} .pkside button[data-s="pk-ricardo"]{border-left:7px solid var(--blue)}
+    .pkside button[data-s="pk-sarah"]{border-left:8px solid var(--pink)} .pkside button[data-s="pk-flora"]{border-left:8px solid var(--gold)}
+    .pkside button[data-s="pk-neil"]{border-left:8px solid var(--grape)} .pkside button[data-s="pk-ricardo"]{border-left:8px solid var(--blue)}
     .pkside button.on{background:linear-gradient(135deg,#fff,var(--pink-cloud));border-color:var(--pink-soft);color:var(--ink)}
     .pkside button.on[data-s="pk-flora"]{background:linear-gradient(135deg,#fff,#fff8d6)}
     .pkside button.on[data-s="pk-neil"]{background:linear-gradient(135deg,#fff,#f4ecff)}
     .pkside button.on[data-s="pk-ricardo"]{background:linear-gradient(135deg,#fff,#eaf2ff)}
-    .pkgrid .pk-h{display:flex;margin:0 0 4px}.pkgrid .pk-h .av{width:36px;height:36px}.pkgrid .pk-h b{font-size:19px}
-    .pkgrid .bar{margin:0 0 10px}
-    .pkgrid .check{display:block;columns:2;column-gap:32px}
-    .pkgrid .check li{break-inside:avoid;padding:5px 6px}
-    .pkgrid .check li.grp{break-after:avoid;padding-top:6px}
-    .pktips .facts{font-size:14px}
+    .pkgrid .pk-h{display:flex;margin:0 0 .4em}.pkgrid .pk-h .av{width:3em;height:3em}.pkgrid .pk-h b{font-size:1.45em}
+    .pkgrid .bar{margin:0 0 .8em}
+    .pkgrid .check{display:block;columns:2;column-gap:3em}
+    .pkgrid .check li{break-inside:avoid;padding:.45em .5em}
+    .pkgrid .check li.grp{break-after:avoid;padding-top:.5em}
+    .grp{font-size:.78em}
+    .box{flex-basis:1.4em;height:1.4em}
 
-    .dgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
-    .dgrid #dc-codes{grid-column:1/-1}
-    #dc-carry .check,#dc-todo .check{grid-template-columns:1fr}
-    #dc-todo .check{grid-template-columns:1fr 1fr}
-    .dgrid #dc-steps{grid-column:1/-1}
-    .steps{grid-template-columns:1fr 1fr}
-    #dc-codes .code{padding:10px 14px}#dc-codes .code b{font-size:25px}
-    .steps li{margin:2px 0}.steps .card{padding:14px 18px}
+    /* documents (Flora's copy) */
+    #dc-todo .check,#dc-carry .check{grid-template-columns:1fr 1fr;column-gap:2em}
+    .codes{gap:clamp(12px,1vw,20px)}.code{padding:1.1em 1.4em;border-radius:20px}.code b{font-size:2.2em}
+    .steps{grid-template-columns:1fr 1fr;gap:clamp(20px,1.8vw,36px)}
 
-    .tiles{grid-template-columns:repeat(4,1fr);gap:12px}
-    .tile{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-content:start;padding:12px 14px;font-size:14px}.tile .em{font-size:26px;grid-row:span 2}.tile b{font-size:16px}
-    .know3{grid-template-columns:repeat(3,1fr);margin-top:14px}
-    .credits{margin-top:12px}
+    /* good to know */
+    .tiles{grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.1vw,22px)}
+    .tile{display:grid;grid-template-columns:2.6em 1fr;column-gap:.8em;align-content:start;padding:1.1em 1.2em;font-size:.97em;border-radius:20px}.tile .em{font-size:2em;grid-row:span 2}.tile b{font-size:1.18em}
+    .know3{grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.4vw,28px);margin:0}
+    .know3 table{font-size:1em}.know3 td{padding:.45em 0}
+    .credits{margin-top:0;font-size:.75em}
+  }
+  /* very wide screens: more per row so each row still fills the width */
+  @media (min-width:1900px){
+    .xgrid{grid-template-columns:repeat(10,1fr)}
+    .tiles{grid-template-columns:repeat(6,1fr)}
+    .badges{grid-template-columns:repeat(12,1fr)}
+    .sside{grid-template-columns:repeat(4,1fr)}
   }
   @media print{nav,.bg-deco{display:none} .page,.sub{display:block!important} body{background:#fff}}
 </style>
 </head>
 <body>
 <div class="bg-deco" aria-hidden="true">
-  <span style="top:12%;left:3%">🌴</span><span style="top:18%;left:92%;animation-delay:-2s">🐚</span>
-  <span style="top:30%;left:8%;animation-delay:-5s">🌺</span><span style="top:38%;left:86%;animation-delay:-1s">🐠</span>
-  <span style="top:48%;left:2%;animation-delay:-7s">⭐</span><span style="top:55%;left:93%;animation-delay:-3s">🦩</span>
-  <span style="top:64%;left:7%;animation-delay:-6s">☀️</span><span style="top:70%;left:88%;animation-delay:-4s">🌊</span>
-  <span style="top:80%;left:4%;animation-delay:-8s">🍍</span><span style="top:86%;left:91%;animation-delay:-2.5s">🐢</span>
-  <span style="top:94%;left:12%;animation-delay:-5.5s">🥥</span><span style="top:96%;left:80%;animation-delay:-1.5s">🌸</span>
-  <span style="top:26%;left:50%;animation-delay:-9s;font-size:18px">🐚</span><span style="top:60%;left:48%;animation-delay:-6.5s;font-size:18px">🌺</span>
-  <span style="top:82%;left:42%;animation-delay:-3.5s;font-size:18px">⭐</span><span style="top:44%;left:28%;animation-delay:-10s;font-size:18px">🌴</span>
+  <span class="" style="top:8%;left:2%;font-size:36px;animation-delay:0s">🌴</span>
+  <span class="b" style="top:16%;left:93%;font-size:30px;animation-delay:-3s">⭐</span>
+  <span class="b" style="top:30%;left:4%;font-size:30px;animation-delay:-6s">🐚</span>
+  <span class="" style="top:40%;left:95%;font-size:32px;animation-delay:-9s">🧻</span>
+  <span class="t67" style="top:52%;left:2%;font-size:34px;animation-delay:-2s">67</span>
+  <span class="" style="top:60%;left:94%;font-size:36px;animation-delay:-5s">🌺</span>
+  <span class="b" style="top:72%;left:5%;font-size:36px;animation-delay:-8s">🐢</span>
+  <span class="" style="top:80%;left:92%;font-size:28px;animation-delay:-11s">✨</span>
+  <span class="" style="top:90%;left:3%;font-size:34px;animation-delay:-4s">🦩</span>
+  <span class="b" style="top:94%;left:90%;font-size:32px;animation-delay:-7s">🍍</span>
+  <span class="b" style="top:24%;left:50%;font-size:26px;animation-delay:-12s">🌟</span>
+  <span class="" style="top:66%;left:46%;font-size:28px;animation-delay:-14s">🐠</span>
+  <span class="up" style="left:8%;font-size:28px;animation-delay:0s">⭐</span>
+  <span class="up" style="left:22%;font-size:30px;animation-delay:-9s">🧻</span>
+  <span class="up t67" style="left:36%;font-size:30px;animation-delay:-17s">67</span>
+  <span class="up" style="left:55%;font-size:32px;animation-delay:-25s">🐢</span>
+  <span class="up" style="left:70%;font-size:30px;animation-delay:-5s">🌺</span>
+  <span class="up" style="left:84%;font-size:28px;animation-delay:-30s">🐚</span>
+  <span class="up" style="left:94%;font-size:26px;animation-delay:-13s">✨</span>
+  <span class="up" style="left:46%;font-size:32px;animation-delay:-21s">🌴</span>
 </div>
 
 <header class="hero">
+  <div class="hfloat" aria-hidden="true">
+    <span style="left:2%;top:10%">🌴</span><span class="b" style="left:9%;top:52%;animation-delay:-4s">⭐</span><span class="t67" style="left:15%;top:6%;animation-delay:-8s">67</span>
+    <span class="b" style="left:84%;top:52%;animation-delay:-2s">🐢</span><span style="left:90%;top:4%;animation-delay:-6s">🌺</span><span class="b" style="left:95%;top:46%;animation-delay:-10s">🧻</span>
+  </div>
   <h1><span class="gradient-text">Our Winter Holiday in Punta Cana</span></h1>
   <p>Sarah · Flora · Neil · Ricardo · the whole crew · <span style="white-space:nowrap">Dec 18–24, 2026</span></p>
 </header>
@@ -474,6 +554,7 @@
   <div class="sub on" id="fl-go"><div class="card">
     <h3 class="wide-only sec-h">🛫 Going · Fri, Dec 18</h3>
     <div class="muted"><b>Sarah, Flora and Neil</b> · 1 stop · 10h 48m</div>
+    <div class="legs">
     <div class="flight">
       <div><div class="ap">SFO<small>San Francisco</small></div><div class="ft">12:31 am</div><div class="tz">Fri, Dec 18 · Pacific</div></div>
       <div class="mid"><span class="plane">✈️</span>3h 37m<div class="tz">Airbus A321</div></div>
@@ -487,23 +568,26 @@
       <div style="text-align:right"><div class="ap">PUJ<small>Punta Cana</small></div><div class="ft">3:19 pm</div><div class="tz">Punta Cana time</div></div>
       
     </div>
+    </div>
     <div class="fnote"><span>📲 Check in from 12:31 am Thu, Dec 17</span><span>🚗 At SFO by 9:30 pm</span></div>
   </div></div>
   <div class="sub" id="fl-back"><div class="card">
     <h3 class="wide-only sec-h">🏡 Home · Thu, Dec 24</h3>
     <div class="muted"><b>Sarah, Flora and Neil</b> · 1 stop · 11h 30m</div>
+    <div class="legs">
     <div class="flight">
       <div><div class="ap">PUJ<small>Punta Cana</small></div><div class="ft">3:57 pm</div><div class="tz">Thu, Dec 24 · Punta Cana</div></div>
       <div class="mid"><span class="plane">✈️</span>2h 48m<div class="tz">Boeing 737-800</div></div>
       <div style="text-align:right"><div class="ap">MIA<small>Miami</small></div><div class="ft">5:45 pm</div><div class="tz">Eastern</div></div>
       
     </div>
-    <div class="layover">⏳ 2h 08m in Miami · US passport control and customs</div>
+    <div class="layover">⏳ 2h 08m in Miami<br><small>passport control and customs</small></div>
     <div class="flight">
       <div><div class="ap">MIA<small>Miami</small></div><div class="ft">7:53 pm</div><div class="tz">Eastern</div></div>
       <div class="mid"><span class="plane">✈️</span>6h 34m<div class="tz">Boeing 737 MAX 8</div></div>
       <div style="text-align:right"><div class="ap">SFO<small>San Francisco</small></div><div class="ft">11:27 pm</div><div class="tz">Pacific</div></div>
       
+    </div>
     </div>
     <div class="fnote"><span>📲 Check in from 3:57 pm Wed, Dec 23</span><span>🚗 At the airport by 1:00 pm</span></div>
   </div></div>
@@ -530,6 +614,7 @@
     <figure><img src="https://hotel.hardrock.com/punta-cana/files/6136/28840014_ImageMediumWidth.jpg" alt="Guest room"><figcaption>A guest room</figcaption></figure>
     <figure><img src="https://hotel.hardrock.com/punta-cana/files/6136/13858108_ImageMediumWidth.jpg" alt="Beach cabana"><figcaption>Beach cabanas</figcaption></figure>
     <figure><img src="https://hotel.hardrock.com/punta-cana/files/6136/21352403_ImageLargeWidth.jpg" alt="Kids slides at the water park"><figcaption>Kids' water slides</figcaption></figure>
+    <figure><img src="https://hotel.hardrock.com/punta-cana/files/6136/21352385_ImageLargeWidth.jpg" alt="Kids' splash pool"><figcaption>Kids' splash pool</figcaption></figure>
   </div>
   <div class="stats">
     <div class="stat"><b>13</b><span>pools</span></div><div class="stat"><b>26</b><span>water slides</span></div><div class="stat"><b>3</b><span>kids' pools</span></div>
@@ -537,7 +622,7 @@
   </div></div>
   <div class="hside">
   <div class="sub" id="ho-inc"><div class="card">
-    <h3>All-inclusive</h3>
+    <h3>✨ All-inclusive</h3>
     <ul class="facts">
       <li>All meals, snacks and drinks; 24-hour room service</li>
       <li>13 pools, 4 swim-up bars, 3 kids' pools with slides</li>
@@ -549,7 +634,7 @@
     </ul>
     <p class="muted" style="margin:8px 0 0">Extra cost: Youyu, Montserrat Manor, spa, bowling, FlowRider, trips out.</p>
   </div></div>
-  <div class="sub" id="ho-rules"><div class="card"><h3>Good to know</h3><ul class="facts">
+  <div class="sub" id="ho-rules"><div class="card"><h3>💡 Good to know</h3><ul class="facts">
     <li><b>Dinner dress code:</b> men wear long pants or dress shorts and a collared shirt. No flip-flops or sleeveless tops.</li>
     <li><b>Dinner bookings:</b> Reservations Desk by the Groups Lobby, 9 am–5 pm</li>
     <li><b>Check-in</b> 3 pm, <b>check-out</b> noon. Passports at check-in.</li>
@@ -757,6 +842,10 @@
       <li data-id="s28"><span class="box">✓</span><span class="txt">Books</span></li>
       <li class="grp">Toiletries</li>
       <li data-id="s23"><span class="box">✓</span><span class="txt">Toothbrush, hairbrush, hair ties</span></li>
+      <li class="grp">✏️ My own</li>
+      <li class="own" data-id="so1"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="so2"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="so3"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
     </ul>
   </div>
 
@@ -788,6 +877,14 @@
       <li data-id="m18"><span class="box">✓</span><span class="txt">Beach bag</span></li>
       <li data-id="m13"><span class="box">✓</span><span class="txt">Reusable water bottles</span></li>
       <li data-id="m21"><span class="box">✓</span><span class="txt">Toiletries</span></li>
+      <li class="grp">✏️ My own</li>
+      <li class="own" data-id="mo1"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="mo2"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="mo3"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="mo4"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="mo5"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="mo6"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="mo7"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
     </ul>
   </div>
 
@@ -820,6 +917,13 @@
       <li class="grp">Toiletries</li>
       <li data-id="n16"><span class="box">✓</span><span class="txt">Medicines</span></li>
       <li data-id="n20"><span class="box">✓</span><span class="txt">Toothbrush, razor, deodorant</span></li>
+      <li class="grp">✏️ My own</li>
+      <li class="own" data-id="no1"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="no2"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="no3"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="no4"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="no5"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="no6"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
     </ul>
   </div>
 
@@ -852,6 +956,13 @@
       <li class="grp">Toiletries</li>
       <li data-id="r16"><span class="box">✓</span><span class="txt">Medicines</span></li>
       <li data-id="r20"><span class="box">✓</span><span class="txt">Toothbrush, razor, deodorant</span></li>
+      <li class="grp">✏️ My own</li>
+      <li class="own" data-id="ro1"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="ro2"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="ro3"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="ro4"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="ro5"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
+      <li class="own" data-id="ro6"><span class="box">✓</span><input class="txt" placeholder="Add your own…" aria-label="Add your own item" maxlength="60" size="8"></li>
     </ul>
   </div>
   </div>
@@ -955,12 +1066,18 @@
   // checklists
   const BAR={sarahbag:'sarah',mom2:'mom',neil:'neil',ricardo:'ricardo'};
   function progress(list){const p=BAR[list];if(!p)return;const ul=document.querySelector(`[data-list="${list}"]`);
-    const n=ul.querySelectorAll('li:not(.grp)').length,d=ul.querySelectorAll('li.done').length;
+    const items=[...ul.querySelectorAll('li:not(.grp)')].filter(li=>!li.classList.contains('own')||li.querySelector('input').value.trim());
+    const n=items.length,d=items.filter(li=>li.classList.contains('done')).length;
     document.getElementById(p+'-bar').style.width=(100*d/n)+'%';
     document.getElementById(p+'-label').textContent=`${d} of ${n} packed`;
     const c=document.getElementById(p+'-chip'); if(c){c.textContent=`${d} of ${n} packed`;document.getElementById(p+'-mini').style.width=(100*d/n)+'%';}}
   document.querySelectorAll('.check').forEach(ul=>{const list=ul.dataset.list;
     ul.querySelectorAll('li:not(.grp)').forEach(li=>{const k=list+':'+li.dataset.id;if(st[k])li.classList.add('done');
+      const inp=li.querySelector('input');
+      if(inp){inp.value=st[k+':t']||'';
+        inp.addEventListener('input',()=>{st[k+':t']=inp.value;if(!inp.value.trim()){st[k]=false;li.classList.remove('done');}save();progress(list);});
+        li.querySelector('.box').addEventListener('click',()=>{if(!inp.value.trim()){inp.focus();return;}st[k]=!st[k];li.classList.toggle('done',st[k]);save();progress(list);});
+        return;}
       li.addEventListener('click',()=>{st[k]=!st[k];li.classList.toggle('done',st[k]);save();progress(list);});});
     progress(list);});
 
