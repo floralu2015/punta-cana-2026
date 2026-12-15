@@ -318,111 +318,111 @@
   /* laptop and up: grand, stacked, and screen adaptive (Flora, Dec 14: "whatever screen size, you need to fill the space").
      Width always fills the screen; sizes and photo heights scale with the screen; sections stack top to bottom. */
   @media (min-width:900px){
-    body{font-size:clamp(16px,calc(9px + .55vw),21px)}
-    .wrap{max-width:none;padding:clamp(24px,2.2vw,44px) clamp(22px,3.4vw,72px) 56px}
-    nav.tabs .row{max-width:none;justify-content:center;padding:10px 18px;gap:8px}
-    nav.tabs button{font-size:clamp(15px,calc(8px + .55vw),20px);padding:.6em 1.15em}
-    .hero{padding:clamp(30px,2.8vw,56px) 24px clamp(26px,2.4vw,48px)}
-    .hero h1{font-size:clamp(40px,4vw,80px)}
-    .hero p{font-size:clamp(17px,1.25vw,24px)}
-    .hfloat span{font-size:clamp(38px,3.2vw,64px)}
+    body{font-size:clamp(16px,calc(9px + .55vw),17px)}
+    .wrap{max-width:1320px;margin:0 auto;padding:clamp(24px,2.2vw,28px) clamp(22px,2.6vw,39px) 48px}
+    nav.tabs .row{max-width:1320px;justify-content:center;padding:10px 18px;gap:8px}
+    nav.tabs button{font-size:clamp(15px,calc(8px + .55vw),16px);padding:.6em 1.15em}
+    .hero{padding:clamp(30px,2.8vw,46px) 24px clamp(26px,2.4vw,39px)}
+    .hero h1{font-size:clamp(40px,4vw,66px)}
+    .hero p{font-size:clamp(17px,1.25vw,20px)}
+    .hfloat span{font-size:clamp(38px,3.2vw,52px)}
     .wide-only{display:block}
     .split>.chips{display:none}
     .split .sub{display:block}
-    .card{margin:0;padding:clamp(22px,1.8vw,36px) clamp(24px,2vw,40px);border-radius:24px}
+    .card{margin:0;padding:clamp(22px,1.8vw,30px) clamp(24px,2vw,33px);border-radius:24px}
     .card h3{font-size:1.4em}
     .sec-h{font-size:1.45em;margin:0 0 .6em}
     .sec-card h3 small{font-size:.62em}
-    .phead{margin-bottom:clamp(18px,1.6vw,30px)}
-    .phead h2{font-size:clamp(34px,2.7vw,54px)}
+    .phead{margin-bottom:clamp(18px,1.6vw,25px)}
+    .phead h2{font-size:clamp(34px,2.7vw,44px)}
     .phead p{font-size:1em}
-    .fill{display:grid;gap:clamp(20px,1.8vw,36px)}
+    .fill{display:grid;gap:clamp(20px,1.8vw,30px)}
 
     /* crew */
-    #crew .cover{height:clamp(300px,27vw,560px);margin-bottom:clamp(18px,1.6vw,30px)}
-    .cover .cap{padding:70px 2.2vw 1.8vw}.cover .cap b{font-size:clamp(32px,2.8vw,58px)}.cover .cap span{font-size:clamp(16px,1.15vw,22px)}
-    .crew{gap:clamp(16px,1.4vw,28px)}
-    .mate{padding:clamp(20px,1.7vw,34px);border-radius:24px}
-    .mate .av{width:clamp(88px,7vw,140px);height:clamp(88px,7vw,140px)}
+    #crew .cover{height:clamp(300px,27vw,460px);margin-bottom:clamp(18px,1.6vw,25px)}
+    .cover .cap{padding:70px 2.2vw 1.8vw}.cover .cap b{font-size:clamp(32px,2.8vw,48px)}.cover .cap span{font-size:clamp(16px,1.15vw,18px)}
+    .crew{gap:clamp(16px,1.4vw,23px)}
+    .mate{padding:clamp(20px,1.7vw,28px);border-radius:24px}
+    .mate .av{width:clamp(88px,7vw,114px);height:clamp(88px,7vw,114px)}
     .mate .role{font-size:.78em;margin-top:.9em}
-    .mate b{font-size:clamp(28px,2.2vw,44px)}
+    .mate b{font-size:clamp(28px,2.2vw,36px)}
     .mate p{font-size:.95em;margin-top:.4em}
-    .glance{gap:clamp(16px,1.4vw,28px);margin-top:clamp(18px,1.6vw,30px)}
+    .glance{gap:clamp(16px,1.4vw,23px);margin-top:clamp(18px,1.6vw,25px)}
     .glance button{padding:1.1em 1.3em;gap:.9em;border-radius:22px}
     .glance .em{font-size:2.3em}.glance b{font-size:1.3em}.glance small{font-size:.92em}
-    .hl-strip{justify-content:space-between;background:#fff;border-radius:24px;padding:1.4em 2em;box-shadow:var(--shadow);margin-top:clamp(18px,1.6vw,30px)}
-    .hl{flex:1;width:auto}.hl img{width:clamp(110px,8.4vw,170px);height:clamp(110px,8.4vw,170px)}.hl span{font-size:.95em;margin-top:.6em}
+    .hl-strip{justify-content:space-between;background:#fff;border-radius:24px;padding:1.4em 2em;box-shadow:var(--shadow);margin-top:clamp(18px,1.6vw,25px)}
+    .hl{flex:1;width:auto}.hl img{width:clamp(110px,8.4vw,140px);height:clamp(110px,8.4vw,140px)}.hl span{font-size:.95em;margin-top:.6em}
 
     /* flights: Going, then Home, then tips; each trip's two legs sit in one row */
     .legs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.2em;margin-top:.8em}
     .legs .flight{margin:0;padding:1.2em 1.4em}
     .legs .layover{max-width:12em;background:var(--pink-cloud);border:2px dashed var(--pink-soft);border-radius:16px;padding:.8em 1em;font-size:.88em}
-    .ap{font-size:2.2em}.ap small{font-size:.38em}.ft{font-size:1.12em}.tz{font-size:.8em}.mid{font-size:.85em}.mid .plane{font-size:1.7em}
+    .ap{font-size:1.95em}.ap small{font-size:.38em}.ft{font-size:1.12em}.tz{font-size:.8em}.mid{font-size:.85em}.mid .plane{font-size:1.5em}
     .fmeta{font-size:.9em}
     .fnote{font-size:.97em;padding:.9em 1.2em;margin-top:1.1em;gap:.4em 2em}
     .fgrid .muted{font-size:1em}
     #fl-tips .facts{columns:2;column-gap:3em;margin:0}#fl-tips .facts li{break-inside:avoid;margin:0 0 .5em}
 
     /* hotel: photos together on top, words below at full width */
-    .hgrid .mosaic{grid-template-columns:repeat(5,1fr);grid-auto-rows:clamp(150px,14vw,300px);gap:clamp(10px,.9vw,18px)}
+    .hgrid .mosaic{grid-template-columns:repeat(5,1fr);grid-auto-rows:clamp(150px,14vw,246px);gap:clamp(10px,.9vw,15px)}
     .hgrid .mosaic figure:last-child{grid-column:auto}
     .mosaic figure{border-radius:20px}
     .mosaic figcaption{font-size:.95em;padding:1.6em .9em .6em}
-    .stats{grid-template-columns:repeat(6,1fr);gap:clamp(12px,1vw,20px);margin-top:clamp(14px,1.2vw,24px)}
-    .stat{padding:1.1em .5em;border-radius:18px}.stat b{font-size:2.5em}.stat span{font-size:.9em}
-    .hside{display:grid;gap:clamp(20px,1.8vw,36px)}
+    .stats{grid-template-columns:repeat(6,1fr);gap:clamp(12px,1vw,16px);margin-top:clamp(14px,1.2vw,20px)}
+    .stat{padding:1.1em .5em;border-radius:18px}.stat b{font-size:2.1em}.stat span{font-size:.9em}
+    .hside{display:grid;gap:clamp(20px,1.8vw,30px)}
     .hside .facts{columns:2;column-gap:3em;margin-top:.6em}.hside .facts li{break-inside:avoid;margin:0 0 .5em}
 
     /* things to do: at the hotel, then trips out, then more fun */
-    #td-hotel .pgrid{grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.3vw,26px)}
-    #td-out .pgrid{grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.3vw,26px)}
+    #td-hotel .pgrid{grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.3vw,21px)}
+    #td-out .pgrid{grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.3vw,21px)}
     .pc{border-radius:20px}
-    .tdgrid .pc img{height:clamp(170px,13vw,280px)}
-    #td-out .pc img{height:clamp(200px,16vw,340px)}
+    .tdgrid .pc img{height:clamp(170px,13vw,230px)}
+    #td-out .pc img{height:clamp(200px,16vw,278px)}
     .pc .body{padding:.9em 1em 1em}.pc b{font-size:1.22em}.pc p{font-size:.93em}.pc .inc{font-size:.8em;padding:.2em .8em}
     .pick .star{font-size:1.7em}
-    .xcard{margin-top:clamp(20px,1.8vw,36px)}
-    .xgrid{grid-template-columns:repeat(5,1fr);gap:clamp(10px,.9vw,18px)}
-    .x{padding:.8em 1em;font-size:.88em;border-radius:14px}.x .em{font-size:1.9em}.x b{font-size:1.1em}
+    .xcard{margin-top:clamp(20px,1.8vw,30px)}
+    .xgrid{grid-template-columns:repeat(5,1fr);gap:clamp(10px,.9vw,15px)}
+    .x{padding:.8em 1em;font-size:.88em;border-radius:14px}.x .em{font-size:1.6em}.x b{font-size:1.1em}
 
     /* day by day */
     .days{grid-template-columns:repeat(4,1fr)}
     .days>.sub>.card{height:100%}
-    .dhead{height:clamp(140px,11vw,240px)}
+    .dhead{height:clamp(140px,11vw,196px)}
     .dcap{padding:2em 1em .7em}.dcap h3{font-size:1.4em}.dcap .dlabel{font-size:.8em}
     .day .dbody{padding:1em 1.1em 1.1em}
     .day .timeline{font-size:.95em;margin:2px 0 .8em}
     .day .timeline li{padding-bottom:.5em}
     .day .dinner{padding:.6em .8em;font-size:.95em}
-    .rcard{margin-top:clamp(20px,1.8vw,36px)}
-    .rgrid{grid-template-columns:repeat(5,1fr);gap:clamp(10px,.9vw,18px)}.r{padding:.8em 1em;font-size:.88em;border-radius:14px}.r .em{font-size:1.9em}.r b{font-size:1.1em}
+    .rcard{margin-top:clamp(20px,1.8vw,30px)}
+    .rgrid{grid-template-columns:repeat(5,1fr);gap:clamp(10px,.9vw,15px)}.r{padding:.8em 1em;font-size:.88em;border-radius:14px}.r .em{font-size:1.6em}.r b{font-size:1.1em}
 
     /* meals */
-    #dining .pgrid{grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.3vw,26px)}
-    #dining .pc img{height:clamp(180px,14vw,300px)}
-    .week{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1vw,20px);margin:0}
+    #dining .pgrid{grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.3vw,21px)}
+    #dining .pc img{height:clamp(180px,14vw,246px)}
+    .week{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1vw,16px);margin:0}
     .week .n{padding:.9em}.week b{font-size:1.35em}.week span{font-size:.8em}
     .mcard-wrap{margin:0}
-    .mgrid{grid-auto-flow:row;grid-template-columns:repeat(7,1fr);grid-auto-columns:auto;overflow:visible;gap:clamp(12px,1vw,20px)}
-    .mini-r{border-radius:16px}.mini-r img{height:clamp(100px,8vw,180px)}.mini-r div{padding:.6em .75em .75em}.mini-r b{font-size:1.05em}.mini-r small{font-size:.84em}
-    .meals3{grid-template-columns:repeat(3,1fr);margin:0;gap:clamp(16px,1.3vw,26px)}
-    .mcard{padding:1.1em 1.3em;border-radius:20px}.mcard .em{font-size:2.1em}.mcard b{font-size:1.22em}.mcard p{font-size:.93em}
+    .mgrid{grid-auto-flow:row;grid-template-columns:repeat(7,1fr);grid-auto-columns:auto;overflow:visible;gap:clamp(12px,1vw,16px)}
+    .mini-r{border-radius:16px}.mini-r img{height:clamp(100px,8vw,148px)}.mini-r div{padding:.6em .75em .75em}.mini-r b{font-size:1.05em}.mini-r small{font-size:.84em}
+    .meals3{grid-template-columns:repeat(3,1fr);margin:0;gap:clamp(16px,1.3vw,21px)}
+    .mcard{padding:1.1em 1.3em;border-radius:20px}.mcard .em{font-size:1.8em}.mcard b{font-size:1.22em}.mcard p{font-size:.93em}
 
     /* Sarah: badges, spot it, then four small cards */
-    .sgrid,.sleft{display:grid;gap:clamp(20px,1.8vw,36px)}
-    .badges{grid-template-columns:repeat(6,1fr);gap:clamp(12px,1vw,20px)}
-    .bdg{padding:1.2em .8em;min-height:clamp(160px,12vw,250px);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px}
-    .bdg .em{font-size:3em}.bdg b{font-size:1.15em}.bdg small{font-size:.85em}
+    .sgrid,.sleft{display:grid;gap:clamp(20px,1.8vw,30px)}
+    .badges{grid-template-columns:repeat(6,1fr);gap:clamp(12px,1vw,16px)}
+    .bdg{padding:1.2em .8em;min-height:clamp(160px,12vw,204px);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px}
+    .bdg .em{font-size:2.4em}.bdg b{font-size:1.15em}.bdg small{font-size:.85em}
     .sleft .spot{margin:0}
-    .spots{grid-template-columns:repeat(8,1fr);gap:clamp(10px,.9vw,18px)}.spots span{padding:.9em .5em;font-size:1em;border-radius:14px}
-    .sside{grid-template-columns:1fr 1fr;gap:clamp(20px,1.8vw,36px);margin:0}
+    .spots{grid-template-columns:repeat(8,1fr);gap:clamp(10px,.9vw,15px)}.spots span{padding:.9em .5em;font-size:1em;border-radius:14px}
+    .sside{grid-template-columns:1fr 1fr;gap:clamp(20px,1.8vw,30px);margin:0}
     .sside .tags span{font-size:.92em;padding:.35em .9em}
     .two{grid-template-columns:1fr 1fr;gap:1.2em}
     #mystars{font-size:1em}
 
     /* packing: people on the left, one list on the right; every list card is the same height */
-    .pkwrap{grid-template-columns:clamp(280px,22vw,420px) 1fr;grid-template-rows:auto 1fr;align-items:start}
-    .pkside{grid-column:1;grid-row:1;flex-direction:column;flex-wrap:nowrap;margin:0;gap:clamp(12px,1vw,18px)}
+    .pkwrap{grid-template-columns:clamp(280px,22vw,344px) 1fr;grid-template-rows:auto 1fr;align-items:start}
+    .pkside{grid-column:1;grid-row:1;flex-direction:column;flex-wrap:nowrap;margin:0;gap:clamp(12px,1vw,15px)}
     .pkgrid{grid-column:2;grid-row:1/3}
     .pktips{grid-column:1;grid-row:2;margin:0}
     .pkside button{display:flex;align-items:center;gap:.9em;text-align:left;padding:.9em 1.1em;border-radius:20px;border:2px solid #fff;background:#fff;box-shadow:var(--shadow);color:var(--ink);font-size:1em}
@@ -451,22 +451,15 @@
 
     /* documents (Flora's copy) */
     #dc-todo .check,#dc-carry .check{grid-template-columns:1fr 1fr;column-gap:2em}
-    .codes{gap:clamp(12px,1vw,20px)}.code{padding:1.1em 1.4em;border-radius:20px}.code b{font-size:2.2em}
-    .steps{grid-template-columns:1fr 1fr;gap:clamp(20px,1.8vw,36px)}
+    .codes{gap:clamp(12px,1vw,16px)}.code{padding:1.1em 1.4em;border-radius:20px}.code b{font-size:1.9em}
+    .steps{grid-template-columns:1fr 1fr;gap:clamp(20px,1.8vw,30px)}
 
     /* good to know */
-    .tiles{grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.1vw,22px)}
-    .tile{display:grid;grid-template-columns:2.6em 1fr;column-gap:.8em;align-content:start;padding:1.1em 1.2em;font-size:.97em;border-radius:20px}.tile .em{font-size:2em;grid-row:span 2}.tile b{font-size:1.18em}
-    .know3{grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.4vw,28px);margin:0}
+    .tiles{grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.1vw,18px)}
+    .tile{display:grid;grid-template-columns:2.6em 1fr;column-gap:.8em;align-content:start;padding:1.1em 1.2em;font-size:.97em;border-radius:20px}.tile .em{font-size:1.7em;grid-row:span 2}.tile b{font-size:1.18em}
+    .know3{grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.4vw,23px);margin:0}
     .know3 table{font-size:1em}.know3 td{padding:.45em 0}
     .credits{margin-top:0;font-size:.75em}
-  }
-  /* very wide screens: more per row so each row still fills the width */
-  @media (min-width:1900px){
-    .xgrid{grid-template-columns:repeat(10,1fr)}
-    .tiles{grid-template-columns:repeat(6,1fr)}
-    .badges{grid-template-columns:repeat(12,1fr)}
-    .sside{grid-template-columns:repeat(4,1fr)}
   }
   @media print{nav,.bg-deco{display:none} .page,.sub{display:block!important} body{background:#fff}}
 </style>
