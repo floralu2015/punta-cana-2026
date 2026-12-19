@@ -216,6 +216,34 @@
   .meals3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
   .mcard{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);border:2px solid #fff}
   .mcard .em{font-size:26px}.mcard b{font-family:'Baloo 2';font-size:17px;display:block;line-height:1.2}.mcard p{margin:2px 0 0;color:var(--ink-soft);font-weight:700;font-size:13.5px}
+  /* resort schedule */
+  #sched .chips{display:flex}
+  .sday{border-top:6px solid var(--grape)}
+  .shead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .shead .dlabel{display:block;font-family:'Baloo 2';font-size:24px;font-weight:700;color:var(--ink)}
+  .shead .dinner{margin:0}
+  .sbadge{display:inline-block;margin-top:2px;font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px}
+  .sbadge.ok{background:#e3f7ea;color:#1f7a45}
+  .sbadge.exp{background:var(--butter);color:#7a5a00}
+  .snote{margin:10px 0 0;color:var(--ink-soft);font-weight:700;font-size:14px}
+  .sgrid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+  .sgrid h4,.howto h4{font-family:'Baloo 2';font-size:18px;margin:0 0 6px;color:var(--grape-deep)}
+  .slist{list-style:none;margin:0;padding:0}
+  .slist li{display:grid;grid-template-columns:5.6em 1fr;column-gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .slist li:last-child{border-bottom:0}
+  .slist .t{font-family:'Baloo 2';font-weight:700;color:var(--pink-deep);grid-row:span 2}
+  .slist b{font-weight:800;line-height:1.3}
+  .slist small{color:var(--ink-soft);font-weight:700}
+  .rgrp+.rgrp{margin-top:10px}
+  .rgrp h5{margin:0 0 4px;font:900 12px 'Nunito';letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .rlist{list-style:none;margin:0;padding:0}
+  .rlist li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14.5px}
+  .rlist span{color:var(--ink-soft);font-weight:700;white-space:nowrap}
+  .rnote{margin:4px 0 0;font-size:13px;color:var(--ink-soft);font-weight:700}
+  #sched .howto{margin-top:clamp(16px,1.6vw,24px)}
+  .hgrid3{display:grid;grid-template-columns:1fr;gap:14px}
+  @media (min-width:760px){.sgrid{grid-template-columns:1.25fr 1fr 1fr}.hgrid3{grid-template-columns:1fr 1fr}}
+  @media (min-width:1100px){.hgrid3{grid-template-columns:repeat(4,1fr)}}
   .wide-only{display:none}
   .sec-h{font-size:20px;margin:4px 0 10px}
 
@@ -506,6 +534,7 @@
   <button data-t="hotel">🏨 Hotel</button>
   <button data-t="todo">🐠 Things to do</button>
   <button data-t="plan">🗓️ Day by day</button>
+  <button data-t="sched">📋 Schedule</button>
   <button data-t="dining">🍽️ Meals</button>
   <button data-t="sarah">⭐ Sarah</button>
   <button data-t="pack">🎒 Packing</button>
@@ -724,6 +753,86 @@
     <div class="r"><span class="em">🌅</span><div><b>Sunset</b>About 6 pm</div></div>
     <div class="r"><span class="em">🍽️</span><div><b>Dinner</b>6:30 pm on booked nights</div></div>
   </div></div>
+</section>
+
+<!-- RESORT SCHEDULE (from the hotel's printed Billboard, Dec 14-20, 2026; read 2026-12-19) -->
+<section class="page" id="sched">
+  <div class="phead"><h2>Resort schedule</h2><p>Activities, shows and restaurant hours · subject to change</p></div>
+  <div class="chips" data-group="sc"><button data-s="sc-d18" class="on">Fri 18</button><button data-s="sc-d19">Sat 19</button><button data-s="sc-d20">Sun 20</button><button data-s="sc-d21">Mon 21</button><button data-s="sc-d22">Tue 22</button><button data-s="sc-d23">Wed 23</button><button data-s="sc-d24">Thu 24</button></div>
+  <div class="sub on card sday" id="sc-d18">
+    <div class="shead"><div><span class="dlabel">Fri · Dec 18</span><span class="sbadge ok">Confirmed · hotel Billboard, Dec 14–20</span></div><div class="dinner open">🎲 <div><b>Open night</b> · book on site</div></div></div><p class="snote">We landed 3:19 pm, so the afternoon was the airport and check-in.</p>
+    <div class="sgrid">
+      <div><h4>☀️ Activities</h4><ul class="slist"><li><span class="t">8:30 am</span><b>Glutes, Abs &amp; Legs</b><small>Body Rock gym</small></li><li><span class="t">9:30 am</span><b>Core Training</b><small>Body Rock gym</small></li><li><span class="t">10:00 am</span><b>Stretching</b><small>Drums Pool</small></li><li><span class="t">11:00 am</span><b>Olympic Games</b><small>Central Beach</small></li><li><span class="t">2:00 pm</span><b>Water Volleyball</b><small>Guitar Pool</small></li><li><span class="t">2:30 pm</span><b>Live DJ</b><small>Central Pool</small></li><li><span class="t">3:00 pm</span><b>Rocking Crazy Game</b><small>Central Pool</small></li><li><span class="t">3:30 pm</span><b>Beach Volleyball</b><small>Beach</small></li><li><span class="t">4:00 pm</span><b>Horseshoes</b><small>Beach</small></li><li><span class="t">4:30 pm</span><b>Dance Lesson</b><small>Central Pool</small></li></ul></div>
+      <div><h4>🎭 Evening shows</h4><ul class="slist"><li><span class="t">8:00 pm</span><b>Live Singer</b><small>Moon Lounge</small></li><li><span class="t">8:00 &amp; 9:30 pm</span><b>Michael Jackson Show</b><small>See the Show theater</small></li><li><span class="t">9:30 pm</span><b>Live Band: Rock &amp; Latin Rock</b><small>Eclipse Terrace</small></li></ul></div>
+      <div><h4>🍽️ Restaurants open</h4><div class="rgrp"><h5>🍳 Breakfast</h5><ul class="rlist"><li><b>The Market</b><span>7–11 am</span></li><li><b>Isla</b><span>7–11 am</span></li><li><b>Toro</b><span>8–11:30 am</span></li><li><b>Ciao</b><span>8 am–noon</span></li><li><b>Los Gallos</b><span>8–11 am</span></li></ul></div><div class="rgrp"><h5>🥗 Lunch</h5><ul class="rlist"><li><b>Bistro Med</b><span>11:30 am–6 pm</span></li><li><b>Stacked</b><span>11:30 am–6 pm</span></li><li><b>The Market</b><span>noon–4 pm</span></li><li><b>Isla</b><span>noon–4 pm</span></li><li><b>Toro</b><span>12:30–3:30 pm</span></li><li><b>Youyu $</b><span>1–6 pm</span></li></ul><p class="rnote">Ciao is closed for lunch.</p></div><div class="rgrp"><h5>🌙 Dinner</h5><ul class="rlist"><li><b>The Market</b><span>5:30–10 pm</span></li><li><b>Ciao 🔖</b><span>5:30–10:30 pm</span></li><li><b>Toro 🔖</b><span>5:30–10 pm</span></li><li><b>Los Gallos</b><span>5:30–10 pm</span></li><li><b>Zen 🔖</b><span>5:30–10 pm</span></li><li><b>Isla 🔖</b><span>6–10 pm</span></li><li><b>Bistro Med</b><span>6–10:30 pm</span></li><li><b>Youyu $</b><span>6 pm–4 am</span></li></ul></div></div>
+    </div>
+  </div>
+  <div class="sub card sday" id="sc-d19">
+    <div class="shead"><div><span class="dlabel">Sat · Dec 19</span><span class="sbadge ok">Confirmed · hotel Billboard, Dec 14–20</span></div><div class="dinner ">🍣 <div><b>Zen · 6:30 pm</b> · reserved</div></div></div>
+    <div class="sgrid">
+      <div><h4>☀️ Activities</h4><ul class="slist"><li><span class="t">8:30 am</span><b>Glutes, Abs &amp; Legs</b><small>Body Rock gym</small></li><li><span class="t">9:30 am</span><b>HIIT Tabata</b><small>Body Rock gym</small></li><li><span class="t">10:00 am</span><b>Stretching</b><small>Drums Pool</small></li><li><span class="t">11:00 am</span><b>Pool Game</b><small>Central Pool</small></li><li><span class="t">12:00 pm</span><b>Water Workout</b><small>Central Pool</small></li><li><span class="t">2:00 pm</span><b>Water Volleyball</b><small>Guitar Pool</small></li><li><span class="t">3:00 pm</span><b>Pool Party</b><small>Central Pool</small></li><li><span class="t">4:00 pm</span><b>Corn Hole</b><small>Guitar Pool</small></li><li><span class="t">4:30 pm</span><b>Beach Volleyball</b><small>Beach</small></li></ul></div>
+      <div><h4>🎭 Evening shows</h4><ul class="slist"><li><span class="t">8:00 pm</span><b>Live DJ</b><small>Eclipse Terrace</small></li><li><span class="t">9:00 pm</span><b>Queen Tribute</b><small>See the Show theater</small></li><li><span class="t">9:30 pm</span><b>Live Band: Tropical</b><small>Eclipse Terrace</small></li></ul></div>
+      <div><h4>🍽️ Restaurants open</h4><div class="rgrp"><h5>🍳 Breakfast</h5><ul class="rlist"><li><b>The Market</b><span>7–11 am</span></li><li><b>Isla</b><span>7–11 am</span></li><li><b>Toro</b><span>8–11:30 am</span></li><li><b>Ciao</b><span>8 am–noon</span></li><li><b>Los Gallos</b><span>8–11 am</span></li></ul></div><div class="rgrp"><h5>🥗 Lunch</h5><ul class="rlist"><li><b>Bistro Med</b><span>11:30 am–6 pm</span></li><li><b>Stacked</b><span>11:30 am–6 pm</span></li><li><b>The Market</b><span>noon–4 pm</span></li><li><b>Isla</b><span>noon–4 pm</span></li><li><b>Toro</b><span>12:30–3:30 pm</span></li><li><b>Youyu $</b><span>1–6 pm</span></li></ul><p class="rnote">Ciao is closed for lunch.</p></div><div class="rgrp"><h5>🌙 Dinner</h5><ul class="rlist"><li><b>The Market</b><span>5:30–10 pm</span></li><li><b>Ciao 🔖</b><span>5:30–10:30 pm</span></li><li><b>Toro 🔖</b><span>5:30–10 pm</span></li><li><b>Los Gallos</b><span>5:30–10 pm</span></li><li><b>Zen 🔖</b><span>5:30–10 pm</span></li><li><b>Isla 🔖</b><span>6–10 pm</span></li><li><b>Bistro Med</b><span>6–10:30 pm</span></li><li><b>Youyu $</b><span>6 pm–4 am</span></li></ul></div></div>
+    </div>
+  </div>
+  <div class="sub card sday" id="sc-d20">
+    <div class="shead"><div><span class="dlabel">Sun · Dec 20</span><span class="sbadge ok">Confirmed · hotel Billboard, Dec 14–20</span></div><div class="dinner ">🌴 <div><b>Isla · 6:30 pm</b> · reserved</div></div></div>
+    <div class="sgrid">
+      <div><h4>☀️ Activities</h4><ul class="slist"><li><span class="t">8:30 am</span><b>Core Training</b><small>Body Rock gym</small></li><li><span class="t">9:30 am</span><b>Circuit Training</b><small>Body Rock gym</small></li><li><span class="t">10:00 am</span><b>Stretching</b><small>Drums Pool</small></li><li><span class="t">11:00 am</span><b>Fishing the Bottle</b><small>Central Pool</small></li><li><span class="t">12:00 pm</span><b>Water Workout</b><small>Central Pool</small></li><li><span class="t">2:00 pm</span><b>Water Volleyball</b><small>Guitar Pool</small></li><li><span class="t">2:30 pm</span><b>Live DJ</b><small>Central Pool</small></li><li><span class="t">3:00 pm</span><b>Rocking Crazy Game</b><small>Central Pool</small></li><li><span class="t">3:30 pm</span><b>Pop the Balloons</b><small>Drums Pool</small></li><li><span class="t">4:00 pm</span><b>Beach Volleyball</b><small>Beach</small></li><li><span class="t">4:30 pm</span><b>Dance Lesson</b><small>Central Pool</small></li></ul></div>
+      <div><h4>🎭 Evening shows</h4><ul class="slist"><li><span class="t">8:00 pm</span><b>Dominican Show</b><small>Eclipse Terrace</small></li><li><span class="t">9:00 pm</span><b>Retro Show</b><small>See the Show theater</small></li><li><span class="t">10:00 pm</span><b>Live DJ</b><small>Eclipse Terrace</small></li></ul></div>
+      <div><h4>🍽️ Restaurants open</h4><div class="rgrp"><h5>🍳 Breakfast</h5><ul class="rlist"><li><b>The Market</b><span>7–11 am</span></li><li><b>Isla</b><span>7–11 am</span></li><li><b>Toro</b><span>8–11:30 am</span></li><li><b>Ciao</b><span>8 am–noon</span></li><li><b>Los Gallos</b><span>8–11 am</span></li></ul></div><div class="rgrp"><h5>🥗 Lunch</h5><ul class="rlist"><li><b>Bistro Med</b><span>11:30 am–6 pm</span></li><li><b>Stacked</b><span>11:30 am–6 pm</span></li><li><b>The Market</b><span>noon–4 pm</span></li><li><b>Isla</b><span>noon–4 pm</span></li><li><b>Toro</b><span>12:30–3:30 pm</span></li><li><b>Youyu $</b><span>1–6 pm</span></li></ul><p class="rnote">Ciao is closed for lunch.</p></div><div class="rgrp"><h5>🌙 Dinner</h5><ul class="rlist"><li><b>The Market</b><span>5:30–10 pm</span></li><li><b>Ciao 🔖</b><span>5:30–10:30 pm</span></li><li><b>Toro 🔖</b><span>5:30–10 pm</span></li><li><b>Los Gallos</b><span>5:30–10 pm</span></li><li><b>Zen 🔖</b><span>5:30–10 pm</span></li><li><b>Isla 🔖</b><span>6–10 pm</span></li><li><b>Bistro Med</b><span>6–10:30 pm</span></li><li><b>Youyu $</b><span>6 pm–4 am</span></li></ul></div></div>
+    </div>
+  </div>
+  <div class="sub card sday" id="sc-d21">
+    <div class="shead"><div><span class="dlabel">Mon · Dec 21</span><span class="sbadge exp">Expected, based on last week’s billboard · check the new billboard</span></div><div class="dinner open">🎲 <div><b>Open night</b> · book on site</div></div></div>
+    <div class="sgrid">
+      <div><h4>☀️ Activities</h4><ul class="slist"><li><span class="t">8:30 am</span><b>Rock Full Body</b><small>Body Rock gym</small></li><li><span class="t">9:30 am</span><b>Circuit Training</b><small>Body Rock gym</small></li><li><span class="t">10:00 am</span><b>Stretching</b><small>Drums Pool</small></li><li><span class="t">11:00 am</span><b>Musical Quiz</b><small>Central Pool</small></li><li><span class="t">12:00 pm</span><b>Water Workout</b><small>Central Pool</small></li><li><span class="t">2:00 pm</span><b>Water Volleyball</b><small>Guitar Pool</small></li><li><span class="t">2:30 pm</span><b>Live DJ</b><small>Central Pool</small></li><li><span class="t">3:00 pm</span><b>Rocking Crazy Game</b><small>Central Pool</small></li><li><span class="t">3:30 pm</span><b>Bingo</b><small>Drums Pool</small></li><li><span class="t">4:00 pm</span><b>Beach Volleyball</b><small>Beach</small></li><li><span class="t">4:30 pm</span><b>Dance Lesson</b><small>Central Pool</small></li></ul></div>
+      <div><h4>🎭 Evening shows</h4><ul class="slist"><li><span class="t">8:00 pm</span><b>Circus Show</b><small>Eclipse Terrace</small></li><li><span class="t">9:00 pm</span><b>Madonna Show</b><small>See the Show theater</small></li><li><span class="t">9:15 pm</span><b>Dominican Parade</b><small>Boulevard</small></li></ul></div>
+      <div><h4>🍽️ Restaurants open</h4><div class="rgrp"><h5>🍳 Breakfast</h5><ul class="rlist"><li><b>The Market</b><span>7–11 am</span></li><li><b>Isla</b><span>7–11 am</span></li><li><b>Toro</b><span>8–11:30 am</span></li><li><b>Ciao</b><span>8 am–noon</span></li><li><b>Los Gallos</b><span>8–11 am</span></li></ul></div><div class="rgrp"><h5>🥗 Lunch</h5><ul class="rlist"><li><b>Bistro Med</b><span>11:30 am–6 pm</span></li><li><b>Stacked</b><span>11:30 am–6 pm</span></li><li><b>The Market</b><span>noon–4 pm</span></li><li><b>Isla</b><span>noon–4 pm</span></li><li><b>Toro</b><span>12:30–3:30 pm</span></li><li><b>Youyu $</b><span>1–6 pm</span></li></ul><p class="rnote">Ciao is closed for lunch.</p></div><div class="rgrp"><h5>🌙 Dinner</h5><ul class="rlist"><li><b>The Market</b><span>5:30–10 pm</span></li><li><b>Ciao 🔖</b><span>5:30–10:30 pm</span></li><li><b>Toro 🔖</b><span>5:30–10 pm</span></li><li><b>Los Gallos</b><span>5:30–10 pm</span></li><li><b>Zen 🔖</b><span>5:30–10 pm</span></li><li><b>Isla 🔖</b><span>6–10 pm</span></li><li><b>Bistro Med</b><span>6–10:30 pm</span></li><li><b>Youyu $</b><span>6 pm–4 am</span></li></ul></div></div>
+    </div>
+  </div>
+  <div class="sub card sday" id="sc-d22">
+    <div class="shead"><div><span class="dlabel">Tue · Dec 22</span><span class="sbadge exp">Expected, based on last week’s billboard · check the new billboard</span></div><div class="dinner ">🥩 <div><b>Toro · 6:30 pm</b> · reserved</div></div></div>
+    <div class="sgrid">
+      <div><h4>☀️ Activities</h4><ul class="slist"><li><span class="t">8:30 am</span><b>Glutes, Abs &amp; Legs</b><small>Body Rock gym</small></li><li><span class="t">9:30 am</span><b>Circuit Training</b><small>Body Rock gym</small></li><li><span class="t">10:00 am</span><b>Stretching</b><small>Drums Pool</small></li><li><span class="t">11:00 am</span><b>Darts</b><small>Central Pool</small></li><li><span class="t">12:00 pm</span><b>Water Workout</b><small>Central Pool</small></li><li><span class="t">2:00 pm</span><b>Water Volleyball</b><small>Guitar Pool</small></li><li><span class="t">2:30 pm</span><b>Live DJ</b><small>Central Pool</small></li><li><span class="t">3:00 pm</span><b>Rocking Crazy Game</b><small>Central Pool</small></li><li><span class="t">3:30 pm</span><b>Kayak Race</b><small>Central Pool</small></li><li><span class="t">4:00 pm</span><b>Mini-golf Tournament</b><small>Guitar Pool</small></li><li><span class="t">4:30 pm</span><b>Dance Lesson</b><small>Central Pool</small></li></ul></div>
+      <div><h4>🎭 Evening shows</h4><ul class="slist"><li><span class="t">8:30 pm</span><b>Live Music: Rock</b><small>Eclipse Terrace</small></li><li><span class="t">9:00 pm</span><b>Divas Show</b><small>See the Show theater</small></li><li><span class="t">10:00 pm</span><b>Live DJ</b><small>Eclipse Terrace</small></li></ul></div>
+      <div><h4>🍽️ Restaurants open</h4><div class="rgrp"><h5>🍳 Breakfast</h5><ul class="rlist"><li><b>The Market</b><span>7–11 am</span></li><li><b>Isla</b><span>7–11 am</span></li><li><b>Toro</b><span>8–11:30 am</span></li><li><b>Ciao</b><span>8 am–noon</span></li><li><b>Los Gallos</b><span>8–11 am</span></li></ul></div><div class="rgrp"><h5>🥗 Lunch</h5><ul class="rlist"><li><b>Bistro Med</b><span>11:30 am–6 pm</span></li><li><b>Stacked</b><span>11:30 am–6 pm</span></li><li><b>The Market</b><span>noon–4 pm</span></li><li><b>Isla</b><span>noon–4 pm</span></li><li><b>Toro</b><span>12:30–3:30 pm</span></li><li><b>Youyu $</b><span>1–6 pm</span></li></ul><p class="rnote">Ciao is closed for lunch.</p></div><div class="rgrp"><h5>🌙 Dinner</h5><ul class="rlist"><li><b>The Market</b><span>5:30–10 pm</span></li><li><b>Ciao 🔖</b><span>5:30–10:30 pm</span></li><li><b>Toro 🔖</b><span>5:30–10 pm</span></li><li><b>Los Gallos</b><span>5:30–10 pm</span></li><li><b>Zen 🔖</b><span>5:30–10 pm</span></li><li><b>Isla 🔖</b><span>6–10 pm</span></li><li><b>Bistro Med</b><span>6–10:30 pm</span></li><li><b>Youyu $</b><span>6 pm–4 am</span></li></ul></div></div>
+    </div>
+  </div>
+  <div class="sub card sday" id="sc-d23">
+    <div class="shead"><div><span class="dlabel">Wed · Dec 23</span><span class="sbadge exp">Expected, based on last week’s billboard · check the new billboard</span></div><div class="dinner ">🍣 <div><b>Zen · 6:30 pm</b> · reserved</div></div></div>
+    <div class="sgrid">
+      <div><h4>☀️ Activities</h4><ul class="slist"><li><span class="t">8:30 am</span><b>Rock Full Body</b><small>Body Rock gym</small></li><li><span class="t">9:30 am</span><b>HIIT Tabata</b><small>Body Rock gym</small></li><li><span class="t">10:00 am</span><b>Stretching</b><small>Drums Pool</small></li><li><span class="t">11:00 am</span><b>Musical Quiz</b><small>Central Pool</small></li><li><span class="t">12:00 pm</span><b>Water Workout</b><small>Central Pool</small></li><li><span class="t">2:00 pm</span><b>Water Volleyball</b><small>Guitar Pool</small></li><li><span class="t">2:30 pm</span><b>Live DJ</b><small>Central Pool</small></li><li><span class="t">3:00 pm</span><b>Rocking Crazy Game</b><small>Central Pool</small></li><li><span class="t">3:30 pm</span><b>Pop the Balloons</b><small>Central Pool</small></li><li><span class="t">4:00 pm</span><b>Horseshoes</b><small>Beach</small></li><li><span class="t">4:30 pm</span><b>Dance Lesson</b><small>Central Pool</small></li></ul></div>
+      <div><h4>🎭 Evening shows</h4><ul class="slist"><li><span class="t">8:30 pm</span><b>Live Music: Rock &amp; Tropical Fusion</b><small>Eclipse Terrace</small></li><li><span class="t">9:00 pm</span><b>Beatles Tribute</b><small>See the Show theater</small></li><li><span class="t">10:00 pm</span><b>Live DJ</b><small>Eclipse Terrace</small></li></ul></div>
+      <div><h4>🍽️ Restaurants open</h4><div class="rgrp"><h5>🍳 Breakfast</h5><ul class="rlist"><li><b>The Market</b><span>7–11 am</span></li><li><b>Isla</b><span>7–11 am</span></li><li><b>Toro</b><span>8–11:30 am</span></li><li><b>Ciao</b><span>8 am–noon</span></li><li><b>Los Gallos</b><span>8–11 am</span></li></ul></div><div class="rgrp"><h5>🥗 Lunch</h5><ul class="rlist"><li><b>Bistro Med</b><span>11:30 am–6 pm</span></li><li><b>Stacked</b><span>11:30 am–6 pm</span></li><li><b>The Market</b><span>noon–4 pm</span></li><li><b>Isla</b><span>noon–4 pm</span></li><li><b>Toro</b><span>12:30–3:30 pm</span></li><li><b>Youyu $</b><span>1–6 pm</span></li></ul><p class="rnote">Ciao is closed for lunch.</p></div><div class="rgrp"><h5>🌙 Dinner</h5><ul class="rlist"><li><b>The Market</b><span>5:30–10 pm</span></li><li><b>Ciao 🔖</b><span>5:30–10:30 pm</span></li><li><b>Toro 🔖</b><span>5:30–10 pm</span></li><li><b>Los Gallos</b><span>5:30–10 pm</span></li><li><b>Zen 🔖</b><span>5:30–10 pm</span></li><li><b>Isla 🔖</b><span>6–10 pm</span></li><li><b>Bistro Med</b><span>6–10:30 pm</span></li><li><b>Youyu $</b><span>6 pm–4 am</span></li></ul></div></div>
+    </div>
+  </div>
+  <div class="sub card sday" id="sc-d24">
+    <div class="shead"><div><span class="dlabel">Thu · Dec 24</span><span class="sbadge exp">Expected, based on last week’s billboard · check the new billboard</span></div><div class="dinner open">✈️ <div><b>Flying home</b> · 3:57 pm flight</div></div></div><p class="snote">Travel day: check out by noon, at the airport by 1 pm. The rest of the day happens after we leave.</p>
+    <div class="sgrid">
+      <div><h4>☀️ Activities</h4><ul class="slist"><li><span class="t">8:30 am</span><b>Core Training</b><small>Body Rock gym</small></li><li><span class="t">9:30 am</span><b>Circuit Training</b><small>Body Rock gym</small></li><li><span class="t">10:00 am</span><b>Stretching</b><small>Drums Pool</small></li><li><span class="t">11:00 am</span><b>One Minute to Win It</b><small>Central Pool</small></li></ul></div>
+      <div><h4>🎭 Evening shows</h4><p class="snote">Christmas Eve. The resort has announced a Christmas Eve dinner with live music and a spot for kids to leave letters for Santa, but no times are published yet. We’ll be flying.</p></div>
+      <div><h4>🍽️ Restaurants open</h4><div class="rgrp"><h5>🍳 Breakfast</h5><ul class="rlist"><li><b>The Market</b><span>7–11 am</span></li><li><b>Isla</b><span>7–11 am</span></li><li><b>Toro</b><span>8–11:30 am</span></li><li><b>Ciao</b><span>8 am–noon</span></li><li><b>Los Gallos</b><span>8–11 am</span></li></ul></div><div class="rgrp"><h5>🥗 Lunch, before we leave</h5><ul class="rlist"><li><b>Bistro Med</b><span>11:30 am–6 pm</span></li><li><b>Stacked</b><span>11:30 am–6 pm</span></li><li><b>The Market</b><span>noon–4 pm</span></li><li><b>Isla</b><span>noon–4 pm</span></li><li><b>Toro</b><span>12:30–3:30 pm</span></li><li><b>Youyu $</b><span>1–6 pm</span></li></ul></div></div>
+    </div>
+  </div>
+  <div class="card sec-card howto"><h3>How to</h3><div class="hgrid3">
+    <div><h4>🔖 Dinner reservations</h4><ul class="facts">
+      <li>Toro, Isla, Zen and Ciao need a dinner reservation (🔖). The others are walk-in.</li>
+      <li>Scan the QR code on the Billboard, or book online at the <a href="https://portal.rcdservices.io/OMS/reservas_rest/searchGuest?codeH=HRPUJ" target="_blank" rel="noopener">reservation portal</a> with your room number, name and booking confirmation number.</li>
+      <li>Changes: email reservasrestaurantespc@hrhcpuntacana.com, 9:00 am–4:30 pm.</li></ul></div>
+    <div><h4>👗 Dinner dress code</h4><ul class="facts">
+      <li>Men: long pants, jeans or dress shorts, with a collared or polo shirt.</li>
+      <li>Women: blouses, skirts, slacks or dresses, with dress shoes or dress sandals.</li>
+      <li>No sleeveless shirts, flip-flops or bathing suits.</li></ul></div>
+    <div><h4>🛎️ Room service</h4><ul class="facts">
+      <li>24 hours, included.</li>
+      <li>Order from the in-room menu and phone, the PAM Hotels app (In-Room Dining), or the room's iPad if it has one.</li>
+      <li>Front desk: +1-809-687-0000.</li></ul></div>
+    <div><h4>🛏️ Day on a Balinese bed</h4><ul class="facts">
+      <li>Every day, 9 am–5 pm.</li>
+      <li>Book with Rock Spa (ext. 4444) or Posh Beauty &amp; Salon (ext. 4151).</li></ul></div>
+  </div>
+  <p class="snote">Places: Central Pool, Moon Pool, Guitar Pool, Drums Pool, the beach, the Body Rock gym; evening shows at Eclipse Terrace and the See the Show theater. Mon–Thu are expected from the Dec 14–20 sheet until the new Billboard is out.</p></div>
 </section>
 
 <!-- DINNERS -->
@@ -1055,6 +1164,10 @@
   // chips inside a page
   document.querySelectorAll('.chips').forEach(g=>{const bs=g.querySelectorAll('button');
     bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>{x.classList.toggle('on',x===b);document.getElementById(x.dataset.s).classList.toggle('on',x===b);});}));});
+
+  // resort schedule: open on today's date while we're there
+  (function(){const d=new Date(),k='d'+d.getDate();if(d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=18&&d.getDate()<=24){
+    const b=document.querySelector('#sched .chips [data-s="sc-'+k+'"]');if(b)b.click();}})();
 
   // saved state: a fresh start, nothing pre-checked (Flora, Dec 14)
   const KEY='puntacana2026', st=JSON.parse(localStorage.getItem(KEY)||'{}'), save=()=>localStorage.setItem(KEY,JSON.stringify(st));
